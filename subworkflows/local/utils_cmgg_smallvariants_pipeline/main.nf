@@ -89,6 +89,10 @@ workflow PIPELINE_INITIALISATION {
     // Get the samplesheet list
 
     def List samplesheet_list = samplesheetToList(input, "assets/schema_input.json")
+        .collect { meta, cram, crai, gvcf, gtbi, vcf, tbi, roi, ped, truth_vcf, truth_tbi, truth_bed ->
+            def new_meta = meta + [id: meta.id.toString(), sample: meta.sample.toString(), family: meta.family.toString()]
+            return [new_meta, cram, crai, gvcf, gtbi, vcf, tbi, roi, ped, truth_vcf, truth_tbi, truth_bed]
+        }
 
     // Pedigree handling
     def pedObject = initializePed()
@@ -115,7 +119,7 @@ workflow PIPELINE_INITIALISATION {
     def Map<String, Map<String, Object>> sample_metas = [:]
 
     // Determine which files to watch for
-    def List parsed_samplesheet_list = samplesheetToList(input, "assets/schema_input.json")
+    def List parsed_samplesheet_list = samplesheet_list
         // Do some calculations and manipulations here
         .collect { meta, cram, crai, gvcf, gtbi, vcf, tbi, roi, _ped, truth_vcf, truth_tbi, truth_bed ->
             // Replace dots with underscores in sample and family names to prevent breaking the multiqc report

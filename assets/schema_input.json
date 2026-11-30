@@ -8,14 +8,14 @@
         "type": "object",
         "properties": {
             "sample": {
-                "type": "string",
+                "type": ["string", "integer"],
                 "pattern": "^[a-zA-Z0-9_\\.]+$",
                 "meta": ["id", "sample"],
                 "errorMessage": "Sample name should be a string that may contain underscores (_) and dots (.)",
                 "default": ""
             },
             "family": {
-                "type": "string",
+                "type": ["string", "integer"],
                 "pattern": "^[a-zA-Z0-9_\\.]+$",
                 "meta": ["family"],
                 "errorMessage": "Family name should be a string that may contain underscores (_) and dots (.)"
