@@ -90,7 +90,7 @@ workflow PIPELINE_INITIALISATION {
 
     def List samplesheet_list = samplesheetToList(input, "assets/schema_input.json")
         .collect { meta, cram, crai, gvcf, gtbi, vcf, tbi, roi, ped, truth_vcf, truth_tbi, truth_bed ->
-            def new_meta = meta + [id: meta.id.toString(), sample: meta.sample.toString(), family: meta.family.toString()]
+            def new_meta = meta + [id: meta.id.toString(), sample: meta.sample.toString(), family: meta.family ? meta.family.toString() : meta.family ]
             return [new_meta, cram, crai, gvcf, gtbi, vcf, tbi, roi, ped, truth_vcf, truth_tbi, truth_bed]
         }
 
