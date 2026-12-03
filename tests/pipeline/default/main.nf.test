@@ -66,4 +66,34 @@ nextflow_pipeline {
 
     }
 
+    test("pipeline_default - integer sample") {
+
+        when {
+            params {
+                outdir = "${outputDir}"
+                input = "${projectDir}/tests/inputs/samplesheet_integer.csv"
+                ped = null
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(
+                    path("${outputDir}")
+                        .list()
+                        .collect { Utils.getRecursiveFileNames(it, "${outputDir}") }
+                        .flatten()
+                        .findAll {
+                            !(it.contains("/execution_") || it.contains("/params_") || it.contains("/pipeline_") || it.contains("DONE"))
+                        }
+                        .collect {
+                            it.replace(Utils.getDynamicOutputName(), "<version>_<date>")
+                        }
+                ).match() }
+            )
+        }
+
+    }
+
 }

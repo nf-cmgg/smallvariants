@@ -100,5 +100,39 @@
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"
         }
+    },
+    "pipeline_default - integer sample": {
+        "content": [
+            [
+                "123456/24149_<version>_<date>/24149.bed",
+                "123456/24149_<version>_<date>/24149.haplotypecaller.bcftools_stats.txt",
+                "123456/24149_<version>_<date>/24149.haplotypecaller.g.vcf.gz",
+                "123456/24149_<version>_<date>/24149.haplotypecaller.g.vcf.gz.tbi",
+                "123456/24149_<version>_<date>/24149.per-base.bed.gz",
+                "123456/24149_<version>_<date>/24149.per-base.bed.gz.csi",
+                "123456/24149_<version>_<date>/mosdepth/24149.global.dist.txt",
+                "123456/24149_<version>_<date>/mosdepth/24149.region.dist.txt",
+                "123456/24149_<version>_<date>/mosdepth/24149.summary.txt",
+                "123456/output_<version>_<date>/123456.haplotypecaller.bed",
+                "123456/output_<version>_<date>/123456.haplotypecaller.ped",
+                "123456/output_<version>_<date>/123456.haplotypecaller.vcf.gz",
+                "123456/output_<version>_<date>/123456.haplotypecaller.vcf.gz.tbi",
+                "123456/output_<version>_<date>/automap/haplotypecaller/123456.HomRegions.cmgg_bio.tsv",
+                "123456/output_<version>_<date>/automap/haplotypecaller/123456.HomRegions.pdf",
+                "123456/output_<version>_<date>/automap/haplotypecaller/123456.HomRegions.strict.cmgg_bio.tsv",
+                "123456/output_<version>_<date>/automap/haplotypecaller/123456.HomRegions.tsv",
+                "123456/qc_<version>_<date>/123456.haplotypecaller.bcftools_stats.txt",
+                "123456/qc_<version>_<date>/123456.haplotypecaller.html",
+                "pipeline_info/nf_cmgg_smallvariants_software_mqc_versions.yml",
+                "<version>_<date>/multiqc_data/.stub",
+                "<version>_<date>/multiqc_report.html",
+                "<version>_<date>/samplesheet.csv"
+            ]
+        ],
+        "timestamp": "2026-11-30T13:52:41.606869612",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.3"
+        }
     }
 }
