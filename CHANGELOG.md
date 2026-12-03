@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## v1.14.2dev
 
 - Allow integer values as sample and family IDs
+- Bumped nf-schema to v3.1.0
+- Removed the nf-teams plugins from the pipeline configuration, this should be given via custom configs
 
 ## v1.14.1
 

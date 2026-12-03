@@ -917,7 +917,7 @@ workflow SMALLVARIANTS {
                                                 channel.fromPath(multiqc_logo, checkIfExists: true) :
                                                 channel.value([])
 
-    def summary_params                        = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
+    def summary_params                        = paramsSummaryMap(parameters_schema: "nextflow_schema.json")
     def ch_workflow_summary                   = channel.value(paramsSummaryMultiqc(summary_params))
     def ch_multiqc_custom_methods_description = multiqc_methods_description ?
                                                 file(multiqc_methods_description, checkIfExists: true) :
