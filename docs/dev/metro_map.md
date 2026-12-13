@@ -6,7 +6,12 @@ If you add or rename pipeline steps, update the `.mmd` source and regenerate the
 
 ```bash
 pixi install
+pixi run render-metro
+```
 
+This runs:
+
+```bash
 # Static SVG + PNG (-o repeats to write both from the same layout run)
 pixi run nf-metro render assets/metro_map.mmd \
   -o docs/images/smallvariants_metro_map.svg \
@@ -17,22 +22,9 @@ pixi run nf-metro render assets/metro_map.mmd \
 pixi run nf-metro render assets/metro_map.mmd \
   -o docs/images/smallvariants_metro_map_animated.svg \
   --mode light --animate --validate --strict --logo assets/CMGG_logo.png
-
-# Ensure trailing newlines on SVGs (required by pre-commit)
-for f in docs/images/smallvariants_metro_map.svg \
-         docs/images/smallvariants_metro_map_animated.svg; do
-  sed -i '' -e '$a\' "$f"
-done
 ```
 
-## Platform note
-
-The trailing-newline `sed` command above uses BSD/macOS syntax (`sed -i ''`).
-On GNU/Linux, drop the empty string argument:
-
-```bash
-sed -i -e '$a\' "$f"
-```
+The task also normalises trailing newlines on both SVGs so pre-commit checks pass on macOS and Linux.
 
 ## Deliberate simplifications
 

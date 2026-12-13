@@ -6,6 +6,16 @@ platforms = ["linux-64", "osx-arm64"]
 version = "0.1.0"
 
 [tasks]
+render-metro = """
+nf-metro render assets/metro_map.mmd \
+  -o docs/images/smallvariants_metro_map.svg \
+  -o docs/images/smallvariants_metro_map.png --raster-width 2265 \
+  --mode light --validate --strict --logo assets/CMGG_logo.png && \
+nf-metro render assets/metro_map.mmd \
+  -o docs/images/smallvariants_metro_map_animated.svg \
+  --mode light --animate --validate --strict --logo assets/CMGG_logo.png && \
+python -c "import pathlib; [p.write_text(p.read_text().rstrip('\\n') + '\\n') for p in map(pathlib.Path, ['docs/images/smallvariants_metro_map.svg', 'docs/images/smallvariants_metro_map_animated.svg'])]"
+"""
 
 [dependencies]
 openjdk = ">=17,<25"

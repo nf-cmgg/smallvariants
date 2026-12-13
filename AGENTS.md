@@ -15,7 +15,7 @@ Follow [nf-core pipeline AGENTS.md](https://github.com/nf-core/agents/blob/main/
 - Uses the `nf-schema` and `nf-ped` plugins (`nextflow.config`), with samplesheet and pedigree initialisation in `subworkflows/local/utils_cmgg_smallvariants_pipeline/`.
 - Pipeline `nf-test` suites live under `tests/pipeline/` and use the `nf_test` profile by default (`nf-test.config`); run with `nf-test test --profile +docker` (or `+singularity`).
 - Use `nf-core modules install` to add new modules. Remember to also amend citations across the repository (`CITATIONS.md` symlinks to `docs/CITATIONS.md`).
-- Use `nf-metro` to render the custom workflow diagram from `assets/metro_map.mmd` (see `docs/dev/metro_map.md`).
+- Use `pixi run render-metro` to render the custom workflow diagram from `assets/metro_map.mmd` (see `docs/dev/metro_map.md`).
 - Do not invent files that nf-core tools should generate.
 
 ## After writing
