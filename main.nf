@@ -490,8 +490,8 @@ workflow {
 output {
     merged_crams {
         path { meta, cram, crai ->
-            cram >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.cram"
-            crai >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.cram.crai"
+            cram >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.${cram.extension}"
+            crai >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.${cram.extension}.${crai.extension}"
         }
         enabled !params.skip_merged_cram_output
     }

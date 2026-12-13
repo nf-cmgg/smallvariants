@@ -45,6 +45,7 @@ workflow CRAM_PREPARE_SAMTOOLS_BEDTOOLS {
     )
 
     def ch_merged_crams = SAMTOOLS_MERGE.out.cram
+        .mix(SAMTOOLS_MERGE.out.bam)
         .join(SAMTOOLS_MERGE.out.index, failOnDuplicate: true, failOnMismatch: true)
 
     //
@@ -74,11 +75,21 @@ workflow CRAM_PREPARE_SAMTOOLS_BEDTOOLS {
 
     def ch_ready_bams = channel.empty()
     if(output_bam) {
+        def ch_convert_branch = ch_ready_crams
+            .branch { meta, alignment, index ->
+                bam: alignment.extension == 'bam'
+                    return [ meta, alignment, index ]
+                cram: true
+                    return [ meta, alignment, index ]
+            }
+
         SAMTOOLS_CONVERT(
-            ch_ready_crams,
+            ch_convert_branch.cram,
             ch_fasta.join(ch_fai, failOnMismatch: true, failOnDuplicate: true).collect(),
         )
-        ch_ready_bams = SAMTOOLS_CONVERT.out.bam.join(SAMTOOLS_CONVERT.out.bai, failOnDuplicate:true, failOnMismatch:true)
+        ch_ready_bams = SAMTOOLS_CONVERT.out.bam
+            .join(SAMTOOLS_CONVERT.out.bai, failOnDuplicate:true, failOnMismatch:true)
+            .mix(ch_convert_branch.bam)
     }
 
     //
