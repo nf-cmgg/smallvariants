@@ -13,14 +13,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { getGenomeAttribute } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
-
-/*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    IMPORT FUNCTIONS / MODULES / SUBWORKFLOWS / WORKFLOWS
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-*/
-
+include { getGenomeAttribute      } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
 include { SMALLVARIANTS           } from './workflows/smallvariants'
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
@@ -358,7 +351,7 @@ workflow {
 
     def callers = params.callers.tokenize(",")
     callers.each { caller ->
-        if(!(caller in available_callers)) { error("\"${caller}\" is not a supported callers please use one or more of these instead: ${available_callers.join(', ')}") }
+        if(!(caller in available_callers)) { error("\"${caller}\" is not a supported caller, please use one or more of these instead: ${available_callers.join(', ')}") }
     }
 
     /*
@@ -452,7 +445,6 @@ workflow {
         params.vep_eog,
         params.vep_alphamissense,
         params.vep_maxentscan,
-        params.mosdepth_slow,
 
         // Value inputs
         params.genome,
@@ -471,7 +463,7 @@ workflow {
         params.plaintext_email,
         params.outdir,
         params.monochrome_logs,
-        SMALLVARIANTS.out.multiqc_report.toList()
+        SMALLVARIANTS.out.multiqc_report.map { _meta, report -> report }
     )
 
     publish:

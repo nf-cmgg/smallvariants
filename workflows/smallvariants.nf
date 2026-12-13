@@ -6,7 +6,6 @@
 
 include { paramsSummaryMap                  } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc              } from '../subworkflows/nf-core/utils_nfcore_pipeline'
-include { softwareVersionsToYAML            } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText            } from '../subworkflows/local/utils_cmgg_smallvariants_pipeline'
 
 /*
@@ -49,7 +48,6 @@ include { TABIX_TABIX as TABIX_DBSNP                                 } from '../
 include { TABIX_TABIX as TABIX_GVCF                                  } from '../modules/nf-core/tabix/tabix/main'
 include { TABIX_TABIX as TABIX_VCF                                   } from '../modules/nf-core/tabix/tabix/main'
 include { TABIX_TABIX as TABIX_TRUTH                                 } from '../modules/nf-core/tabix/tabix/main'
-include { BCFTOOLS_STATS as BCFTOOLS_STATS_FAMILY                    } from '../modules/nf-core/bcftools/stats/main'
 include { VCF2DB                                                     } from '../modules/nf-core/vcf2db/main'
 include { MULTIQC                                                    } from '../modules/nf-core/multiqc/main'
 include { MSISENSORPRO_PRO                                           } from '../modules/nf-core/msisensorpro/pro/main'
@@ -126,7 +124,6 @@ workflow SMALLVARIANTS {
     vep_eog                     // boolean: use the EOG VEP plugin
     vep_alphamissense           // boolean: use the AlphaMissense VEP plugin
     vep_maxentscan              // boolean: use the MaxEntScan VEP plugin
-    mosdepth_slow               // boolean: use the Mosdepth slow mode
 
     // Value inputs
     genome                      // string:  the genome used by the pipeline run
@@ -192,7 +189,7 @@ workflow SMALLVARIANTS {
             ch_vep_extra_files.add(dbnsfp_tbi)
         }
         else if (vep_dbnsfp) {
-            error("Please specify '--vep_dbsnfp true', '--dbnsfp PATH/TO/DBNSFP/FILE' and '--dbnspf_tbi PATH/TO/DBNSFP/INDEX/FILE' to use the dbnsfp VEP plugin.")
+            error("Please specify '--vep_dbnsfp true', '--dbnsfp PATH/TO/DBNSFP/FILE' and '--dbnsfp_tbi PATH/TO/DBNSFP/INDEX/FILE' to use the dbnsfp VEP plugin.")
         }
 
         // Check if all spliceai files are given
@@ -287,7 +284,7 @@ workflow SMALLVARIANTS {
         ELPREP_FASTATOELFASTA(
             ch_fasta_ready
         )
-        ch_elfasta_ready = ELPREP_FASTATOELFASTA.out.elfasta
+        ch_elfasta_ready = ELPREP_FASTATOELFASTA.out.elfasta.collect()
     } else {
         ch_elfasta_ready = ch_elfasta
     }
@@ -373,11 +370,6 @@ workflow SMALLVARIANTS {
 
             def new_meta_validation = meta.subMap(["id", "sample", "family", "duplicate_count"])
             def new_meta_vcf = meta + [id:meta.family, caller:"unknown_caller"] - meta.subMap(["sample", "vardict_min_af"])
-
-            def new_meta_gvcf = meta
-            if (usedGvcfCallers.size() == 1) {
-                new_meta_gvcf = meta + [caller:usedGvcfCallers[0]]
-            }
 
             truth_variants: [new_meta_validation, truth_vcf, truth_tbi, truth_bed] // Optional channel containing the truth VCF, its index and the optional BED file
             gvcf:           [new_meta, gvcf, gtbi] // Optional channel containing the GVCFs and their optional indices
@@ -523,7 +515,7 @@ workflow SMALLVARIANTS {
         ch_fasta_ready,
         ch_fai_ready
     )
-    ch_msisensor_output = MSISENSORPRO_PRO.out.all_msi.mix(
+    def ch_msisensor_output = MSISENSORPRO_PRO.out.all_msi.mix(
         MSISENSORPRO_PRO.out.summary_msi,
         MSISENSORPRO_PRO.out.dis_msi,
         MSISENSORPRO_PRO.out.unstable_msi
@@ -632,7 +624,7 @@ workflow SMALLVARIANTS {
             [[],[]]
         )
         ch_final_reports = BCFTOOLS_STATS.out.stats
-        ch_reports = ch_reports.mix(ch_final_reports.collect { _meta, report -> report })
+        ch_reports = ch_reports.mix(ch_final_reports.map { _meta, report -> report })
 
         def ch_filtered_variants = channel.empty()
         if(filter) {
