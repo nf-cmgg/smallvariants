@@ -482,7 +482,7 @@ workflow {
     joint_beds          = SMALLVARIANTS.out.joint_beds
     final_reports       = SMALLVARIANTS.out.final_reports
     automap             = SMALLVARIANTS.out.automap.map { meta, dir -> [ meta, files("${dir.toUriString()}/**") ] }.transpose(by:1)
-    updio               = SMALLVARIANTS.out.updio
+    updio               = SMALLVARIANTS.out.updio.map { meta, dir -> [ meta, files("${dir.toUriString()}/**") ] }.transpose(by:1)
     multiqc             = SMALLVARIANTS.out.multiqc_report
     multiqc_data        = SMALLVARIANTS.out.multiqc_data
 }
@@ -543,8 +543,8 @@ output {
     automap { path { meta, automap_file ->
         automap_file >> "${meta.family}/output_${params.unique_out}/automap/${meta.caller}/${automap_file.name}"
     } }
-    updio { path { meta, updio ->
-        updio >> "${meta.family}/output_${params.unique_out}/updio/${meta.caller}${params.updio_regions ? '.filtered' : ''}"
+    updio { path { meta, updio_file ->
+        updio_file >> "${meta.family}/output_${params.unique_out}/updio/${meta.caller}${params.updio_regions ? '.filtered' : ''}/${updio_file.name}"
     } }
     multiqc { path { _meta, report ->
         report >> "${params.unique_out}/multiqc_report.html"
