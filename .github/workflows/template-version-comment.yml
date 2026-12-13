@@ -20,19 +20,13 @@ jobs:
           config: ${{ github.workspace }}/.nf-core.yml
 
       - name: Install nf-core
-        env:
-          NF_CORE_VERSION: ${{ steps.read_yml.outputs['nf_core_version'] }}
         run: |
-          if [[ ! "$NF_CORE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([a-zA-Z0-9._-]*)?$ ]]; then
-            echo "Invalid nf_core_version: $NF_CORE_VERSION" >&2
-            exit 1
-          fi
           python -m pip install --upgrade pip
-          pip install "nf-core==${NF_CORE_VERSION}"
+          pip install nf-core==${{ steps.read_yml.outputs['nf_core_version'] }}
 
       - name: Check nf-core outdated
         id: nf_core_outdated
-        run: echo "OUTPUT=$(pip list --outdated | grep nf-core || true)" >> "${GITHUB_ENV}"
+        run: echo "OUTPUT=$(pip list --outdated | grep nf-core)" >> ${GITHUB_ENV}
 
       - name: Post nf-core template version comment
         uses: mshick/add-pr-comment@8e4927817251f1ff60c001f04568532b38e0b4a0 # v3

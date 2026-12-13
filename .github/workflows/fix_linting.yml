@@ -9,7 +9,6 @@ jobs:
     if: >
       contains(github.event.comment.html_url, '/pull/') &&
       contains(github.event.comment.body, '@nf-core-bot fix linting') &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
       github.repository == 'nf-cmgg/smallvariants'
     runs-on: ubuntu-latest
     steps:

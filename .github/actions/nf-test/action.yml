@@ -10,6 +10,9 @@ inputs:
   total_shards:
     description: "Total number of test shards(NOT the total number of matrix jobs)"
     required: true
+  paths:
+    description: "Test paths"
+    required: true
   tags:
     description: "Tags to pass as argument for nf-test --tag parameter"
     required: false
@@ -67,6 +70,9 @@ runs:
           --tap=test.tap \
           --shard ${{ inputs.shard }}/${{ inputs.total_shards }}
 
+          # Save the absolute path of the test.tap file to the output
+          echo "tap_file_path=$(realpath test.tap)" >> $GITHUB_OUTPUT
+
     - name: Generate test summary
       if: always()
       shell: bash
@@ -102,4 +108,4 @@ runs:
       if: always()
       shell: bash
       run: |
-        rm -rf "${NFT_WORKDIR:-.nf-test}"
+        sudo rm -rf /home/ubuntu/tests/
