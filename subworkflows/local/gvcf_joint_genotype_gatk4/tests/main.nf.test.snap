@@ -8,9 +8,9 @@
                         "family_samples": "NA24143,NA24149",
                         "caller": "haplotypecaller",
                         "id": "Ashkenazim",
-                        "split_count": 1
+                        "split_count": 2
                     },
-                    "variantsMD5:d73526a383f2ff1cc784209187b2027f",
+                    "variantsMD5:796b69acfe8442fa8c721d155afd68dd",
                     "vcf.gz.tbi"
                 ],
                 [
@@ -26,10 +26,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-02-19T16:00:01.06930503",
+        "timestamp": "2026-12-13T16:13:37.046658",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     },
     "gvcf_joint_genotype_gatk4 - single_sample": {
@@ -41,22 +41,24 @@
                         "family_samples": "NA24143",
                         "caller": "haplotypecaller",
                         "id": "Ashkenazim",
-                        "split_count": 1
+                        "split_count": 2
                     },
-                    "variantsMD5:4c6db9171912bcbbaefeec2a24968a",
+                    "variantsMD5:29ae88aa071b5ed5b99e01330935e20d",
                     "vcf.gz.tbi"
                 ]
             ]
         ],
-        "timestamp": "2025-01-23T17:29:22.682758973",
+        "timestamp": "2026-12-13T16:05:46.14172",
         "meta": {
-            "nf-test": "0.9.1",
-            "nextflow": "24.10.3"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     },
     "gvcf_joint_genotype_gatk4 - only_merge": {
         "content": [
-            []
+            [
+                
+            ]
         ],
         "timestamp": "2024-11-05T11:43:25.386070284",
         "meta": {
@@ -73,17 +75,17 @@
                         "family_samples": "NA24143,NA24149",
                         "caller": "haplotypecaller",
                         "id": "Ashkenazim",
-                        "split_count": 1
+                        "split_count": 2
                     },
-                    "variantsMD5:d73526a383f2ff1cc784209187b2027f",
+                    "variantsMD5:796b69acfe8442fa8c721d155afd68dd",
                     "vcf.gz.tbi"
                 ]
             ]
         ],
-        "timestamp": "2026-02-19T15:58:55.052016967",
+        "timestamp": "2026-12-13T16:08:19.648326",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     }
 }
