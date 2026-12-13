@@ -9,6 +9,8 @@ testing*
 .nf-test*
 null/
 .lineage/
+.nf-test/
+.nf-test.log
 # pixi environments
 .pixi/*
 !.pixi/config.toml
