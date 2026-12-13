@@ -21,7 +21,7 @@ workflow INPUT_SPLIT_BEDTOOLS {
             def meta = row[0]
             def beds = row[-1]
             // Determine the amount of BED files per sample
-            def bed_is_list = beds instanceof ArrayList
+            def bed_is_list = beds instanceof List
             def new_meta = meta + [split_count: bed_is_list ? beds.size() : 1]
             def bed_output = bed_is_list ? [beds] : [[beds]]
             return [new_meta] + bed_output + row[1..-2]

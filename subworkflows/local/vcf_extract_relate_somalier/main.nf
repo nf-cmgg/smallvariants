@@ -20,9 +20,6 @@ workflow VCF_EXTRACT_RELATE_SOMALIER {
 
     def ch_somalierrelate_input = SOMALIER_EXTRACT.out.extract
         .join(ch_peds, failOnDuplicate:true, failOnMismatch:true)
-        .map { meta, extract, ped ->
-            [ meta, extract, ped ]
-        }
 
     SOMALIER_RELATE(
         ch_somalierrelate_input,
