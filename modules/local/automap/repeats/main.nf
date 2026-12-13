@@ -20,22 +20,18 @@ process AUTOMAP_REPEATS {
         """
         zcat /usr/local/lib/automap/Resources/repeats_hg38.part*.bed.gz > ${prefix}.bed
         """
-    } else if (genome == "hg19" || genome == "GRCh37") {
-        """
-        zcat /usr/local/lib/automap/Resources/repeats.part*.bed.gz > ${prefix}.bed
-        """
     } else {
-        error("No repeat regions can be found for genome '${genome}'. Available genomes are hg38/GRCh38 or hg19/GRCh37")
+        error("No repeat regions can be found for genome '${genome}'. Only hg38/GRCh38 is supported.")
     }
 
 
     stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
-    if (["hg38", "GRCh38", "hg19", "GRCh37"].contains(genome)) {
+    if (["hg38", "GRCh38"].contains(genome)) {
         """
         touch ${prefix}.bed
         """
     } else {
-        error("No repeat regions can be found for genome '${genome}'. Available genomes are hg38/GRCh38 or hg19/GRCh37")
+        error("No repeat regions can be found for genome '${genome}'. Only hg38/GRCh38 is supported.")
     }
 }

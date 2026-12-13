@@ -283,7 +283,7 @@
                     "type": "string",
                     "format": "file-path",
                     "description": "BED file with repeat regions in the genome.",
-                    "help_text": "This file will be automatically generated for hg38/GRCh38 and hg19/GRCh37 when this parameter has not been given.",
+                    "help_text": "This file will be automatically generated for hg38/GRCh38 when this parameter has not been given.",
                     "pattern": "^\\S+\\.bed$",
                     "exists": true
                 },
