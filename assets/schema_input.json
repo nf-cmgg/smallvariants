@@ -88,6 +88,8 @@
             },
             "vardict_min_af": {
                 "type": "number",
+                "minimum": 0,
+                "maximum": 1,
                 "meta": ["vardict_min_af"]
             },
             "msi": {
@@ -106,13 +108,13 @@
             {
                 "required": ["family", "vcf"]
             }
-        ]
-    },
-    "dependentRequired": {
-        "truth_tbi": ["truth_vcf"],
-        "truth_bed": ["truth_vcf"],
-        "gtbi": ["gvcf"],
-        "tbi": ["vcf"],
-        "crai": ["cram"]
+        ],
+        "dependentRequired": {
+            "truth_tbi": ["truth_vcf"],
+            "truth_bed": ["truth_vcf"],
+            "gtbi": ["gvcf"],
+            "tbi": ["vcf"],
+            "crai": ["cram"]
+        }
     }
 }

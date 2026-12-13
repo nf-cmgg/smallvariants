@@ -69,7 +69,7 @@ params {
     // Do not load the iGenomes reference config.
     igenomes_ignore: Boolean = false
 
-    // Path to the MSI baseline VCF file.
+    // Path to the MSI baseline file.
     msi_baseline: Path? = getGenomeAttribute('msi_baseline', params.genomes, params.genome)
 
     // The amount of scattering that should happen per sample.
@@ -120,7 +120,7 @@ params {
     // Output the genomicsDB together with the joint-genotyped VCF.
     output_genomicsdb: Boolean = false
 
-    // A comma delimited string of the available callers. Current options are: `haplotypecaller` and `vardict`.
+    // A comma delimited string of the available callers. Current options are: `haplotypecaller`, `vardict`, and `elprep`.
     callers: String = 'haplotypecaller'
 
     // The minimum allele frequency for VarDict when no `vardict_min_af` is supplied in the samplesheet.

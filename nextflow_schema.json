@@ -41,7 +41,7 @@
                     "exists": true,
                     "pattern": "^\\S+\\.ped$",
                     "description": "Path to a pedigree file for all samples in the run. All relational data will be fetched from this file.",
-                    "help": "A PED file given in the samplesheet will be used above this PED file."
+                    "help_text": "A PED file given in the samplesheet will be used above this PED file."
                 }
             }
         },
@@ -79,7 +79,7 @@
                     "type": "string",
                     "pattern": "^\\S+\\.dict$",
                     "description": "Path to the sequence dictionary generated from the FASTA reference. This is only used when `haplotypecaller` is one of the specified callers.",
-                    "help": "The pipeline will autogenerate this file when missing.",
+                    "help_text": "The pipeline will autogenerate this file when missing.",
                     "fa_icon": "far fa-file-code",
                     "format": "file-path",
                     "mimetype": "text/plain"
@@ -87,14 +87,14 @@
                 "strtablefile": {
                     "type": "string",
                     "description": "Path to the STR table file generated from the FASTA reference. This is only used when `--dragstr` has been given.",
-                    "help": "The pipeline will autogenerate this file when missing.",
+                    "help_text": "The pipeline will autogenerate this file when missing.",
                     "fa_icon": "fas fa-folder",
                     "format": "path"
                 },
                 "sdf": {
                     "type": "string",
                     "description": "Path to the SDF folder generated from the reference FASTA file. This is only required when using `--validate`.",
-                    "help": "The pipeline will autogenerate this file when missing.",
+                    "help_text": "The pipeline will autogenerate this file when missing.",
                     "format": "path",
                     "fa_icon": "fas fa-folder"
                 },
@@ -123,6 +123,7 @@
                 },
                 "igenomes_base": {
                     "type": "string",
+                    "default": "/references",
                     "description": "Directory / URL base for iGenomes references.",
                     "fa_icon": "fas fa-cloud-download-alt",
                     "hidden": true
@@ -139,7 +140,7 @@
                     "format": "file-path",
                     "exists": true,
                     "pattern": "^\\S+\\.list$",
-                    "description": "Path to the MSI baseline VCF file."
+                    "description": "Path to the MSI baseline file."
                 }
             },
             "required": ["fasta"]
@@ -148,7 +149,6 @@
             "title": "Pipeline specific parameters",
             "type": "object",
             "description": "Parameters that define how the pipeline works",
-            "default": "",
             "required": ["scatter_count", "somalier_sites"],
             "properties": {
                 "scatter_count": {
@@ -173,7 +173,7 @@
                 "validate": {
                     "type": "boolean",
                     "description": "Validate the found variants",
-                    "help": "A sample should have at least a `truth_vcf` supplied along with it in the samplesheet for it be validated."
+                    "help_text": "A sample should have at least a `truth_vcf` supplied along with it in the samplesheet for it be validated."
                 },
                 "filter": {
                     "type": "boolean",
@@ -224,7 +224,7 @@
                     "type": "string",
                     "fa_icon": "far fa-file-alt",
                     "description": "Path to the VCF file with sites for Somalier to use.",
-                    "pattern": "^\\S+\\.vcf\\.gz",
+                    "pattern": "^\\S+\\.vcf\\.gz$",
                     "format": "file-path",
                     "exists": true
                 },
@@ -242,14 +242,15 @@
                 },
                 "callers": {
                     "type": "string",
-                    "description": "A comma delimited string of the available callers. Current options are: `haplotypecaller` and `vardict`.",
+                    "description": "A comma delimited string of the available callers. Current options are: `haplotypecaller`, `vardict`, and `elprep`.",
                     "default": "haplotypecaller"
                 },
                 "vardict_min_af": {
                     "type": "number",
                     "description": "The minimum allele frequency for VarDict when no `vardict_min_af` is supplied in the samplesheet.",
                     "default": 0.1,
-                    "minimum": 0
+                    "minimum": 0,
+                    "maximum": 1
                 },
                 "normalize": {
                     "type": "boolean",
@@ -280,6 +281,7 @@
                 },
                 "automap_repeats": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "BED file with repeat regions in the genome.",
                     "help_text": "This file will be automatically generated for hg38/GRCh38 and hg19/GRCh37 when this parameter has not been given.",
                     "pattern": "^\\S+\\.bed$",
@@ -287,6 +289,7 @@
                 },
                 "automap_panel": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "TXT file with gene panel regions to be used by AutoMap.",
                     "help_text": "By default the CMGG gene panel list will be used.",
                     "pattern": "^\\S+\\.txt$",
@@ -294,6 +297,7 @@
                 },
                 "updio_regions": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "BED file with regions to be used by UPDio.",
                     "pattern": "^\\S+\\.bed$",
                     "exists": true
@@ -311,7 +315,7 @@
                     "type": "integer",
                     "description": "The lowest callable coverage to determine callable regions.",
                     "default": 5,
-                    "minimum": 0
+                    "minimum": 3
                 },
                 "unique_out": {
                     "type": "string",
@@ -443,11 +447,13 @@
                 },
                 "multiqc_logo": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "Custom logo file to supply to MultiQC. File name must also be set in the MultiQC config file",
                     "fa_icon": "fas fa-image"
                 },
                 "multiqc_methods_description": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "Custom MultiQC yaml file containing HTML including a methods description.",
                     "fa_icon": "fas fa-cog"
                 },
@@ -467,7 +473,7 @@
                 },
                 "trace_report_suffix": {
                     "type": "string",
-                    "fa_icon": "far calendar",
+                    "fa_icon": "far fa-calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
                 },
@@ -489,7 +495,6 @@
             "title": "Annotation parameters",
             "type": "object",
             "description": "Parameters to configure Ensembl VEP and VCFanno",
-            "default": "",
             "properties": {
                 "vep_chunk_size": {
                     "type": "integer",
