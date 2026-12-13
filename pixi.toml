@@ -8,6 +8,7 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
+openjdk = ">=17,<25"
 nextflow = ">=26.4.1,<27"
 nf-test = ">=0.9.5,<0.10"
 prek = ">=0.3.13,<0.4"
