@@ -428,12 +428,6 @@
                     "fa_icon": "fas fa-palette",
                     "hidden": true
                 },
-                "hook_url": {
-                    "type": "string",
-                    "description": "Incoming hook URL for messaging service",
-                    "fa_icon": "fas fa-people-group",
-                    "help_text": "Incoming hook URL for messaging service. Currently, MS Teams and Slack are supported."
-                },
                 "multiqc_title": {
                     "type": "string",
                     "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
@@ -560,12 +554,6 @@
                     "description": "Use the AlphaMissense plugin with Ensembl VEP.",
                     "fa_icon": "fas fa-question-circle",
                     "help_text": "The '--alphamissense' and '--alphamissense_tbi' parameters need to be specified when using this parameter."
-                },
-                "vep_version": {
-                    "type": "number",
-                    "default": 105.0,
-                    "description": "The version of the VEP tool to be used.",
-                    "fa_icon": "fas fa-code-branch"
                 },
                 "vep_cache_version": {
                     "type": "integer",

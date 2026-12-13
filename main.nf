@@ -39,6 +39,9 @@ params {
     // Path to a pedigree file for all samples in the run. All relational data will be fetched from this file.
     ped: Path?
 
+    // Reference genome build. Used to fetch the right reference files.
+    genome: String = 'GRCh38'
+
     // Path to FASTA genome file.
     fasta: Path = getGenomeAttribute('fasta', params.genomes, params.genome)
 
@@ -109,7 +112,7 @@ params {
     dbsnp_tbi: Path? = getGenomeAttribute('dbsnp_tbi', params.genomes, params.genome)
 
     // Path to the VCF file with sites for Somalier to use.
-    somalier_sites: Path? = getGenomeAttribute('somalier_sites', params.genomes, params.genome)
+    somalier_sites: Path = getGenomeAttribute('somalier_sites', params.genomes, params.genome)
 
     // Only call the variants without doing any post-processing.
     only_call: Boolean = false
@@ -171,6 +174,24 @@ params {
     // Don't output the merged CRAM files.
     skip_merged_cram_output: Boolean = false
 
+    // Git commit id for Institutional configs.
+    custom_config_version: String = 'master'
+
+    // Base directory for Institutional configs.
+    custom_config_base: String? = "https://raw.githubusercontent.com/nf-core/configs/${params.custom_config_version}"
+
+    // Institutional config name.
+    config_profile_name: String?
+
+    // Institutional config description.
+    config_profile_description: String?
+
+    // Institutional config contact information.
+    config_profile_contact: String?
+
+    // Institutional config URL link.
+    config_profile_url: String?
+
     // Display version and exit.
     version: Boolean = false
 
@@ -188,9 +209,6 @@ params {
 
     // Do not use coloured log outputs.
     monochrome_logs: Boolean = false
-
-    // Incoming hook URL for messaging service
-    hook_url: String?
 
     // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
     multiqc_title: String?
@@ -254,9 +272,6 @@ params {
 
     // Use the AlphaMissense plugin with Ensembl VEP.
     vep_alphamissense: Boolean = false
-
-    // The version of the VEP tool to be used.
-    vep_version: Float = 105.0
 
     // The version of the VEP cache to be used.
     vep_cache_version: Integer = 105
@@ -336,8 +351,7 @@ workflow {
         // Check if a genome is given
         if (!params.genome) { error("A genome should be supplied for annotation (use --genome)") }
 
-        // Check if the VEP versions were given
-        if (!params.vep_version) { error("A VEP version should be supplied for annotation (use --vep_version)") }
+        // Check if the VEP cache version was given
         if (!params.vep_cache_version) { error("A VEP cache version should be supplied for annotation (use --vep_cache_version)") }
 
         // Check if a species is entered
