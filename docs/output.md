@@ -14,13 +14,11 @@ To explain the structure of the output directory, a simple example run consistin
 │   ├── output_<pipeline_version>_<date> #(3)!
 │   │   ├── automap #(4)!
 │   │   │   └── <caller> #(5)!
-│   │   │       ├── sample1 #(6)!
-│   │   │       │   ├── sample1.HomRegions.<panel>.tsv
-│   │   │       │   ├── sample1.HomRegions.pdf
-│   │   │       │   ├── sample1.HomRegions.strict.<panel>.tsv
-│   │   │       │   └── sample1.HomRegions.tsv
-│   │   │       ├── sample2
-│   │   │       └── sample3
+│   │   │       ├── sample1.HomRegions.<panel>.tsv #(6)!
+│   │   │       ├── sample1.HomRegions.pdf
+│   │   │       ├── sample1.HomRegions.strict.<panel>.tsv
+│   │   │       ├── sample1.HomRegions.tsv
+│   │   │       └── ...
 │   │   ├── family1.<caller>.bed #(7)!
 │   │   ├── family1.<caller>.db #(8)!
 │   │   ├── family1.<caller>.ped #(9)!
@@ -46,14 +44,16 @@ To explain the structure of the output directory, a simple example run consistin
 │   ├── output_<pipeline_version>_<date>
 │   ├── qc_<pipeline_version>_<date>
 │   └── sample4_<pipeline_version>_<date>
-└── <pipeline_version>_<date> #(24)!
-    ├── execution_report_<date>_<hour>-<minutes>-<seconds>.html #(25)!
-    ├── execution_timeline_<date>_<hour>-<minutes>-<seconds>.html #(26)!
-    ├── execution_trace_<date>_<hour>-<minutes>-<seconds>.html #(27)!
+├── pipeline_info #(24)!
+│   ├── execution_report_<date>_<hour>-<minutes>-<seconds>.html #(25)!
+│   ├── execution_timeline_<date>_<hour>-<minutes>-<seconds>.html #(26)!
+│   ├── execution_trace_<date>_<hour>-<minutes>-<seconds>.txt #(27)!
+│   ├── params_2024-11-18_15-41-14.json #(29)!
+│   ├── pipeline_dag_<date>_<hour>-<minutes>-<seconds>.html #(30)!
+│   └── nf_cmgg_smallvariants_software_mqc_versions.yml #(31)!
+└── <pipeline_version>_<date>
+    ├── multiqc_data/
     ├── multiqc_report.html #(28)!
-    ├── params_2024-11-18_15-41-14.json #(29)!
-    ├── pipeline_dag_<date>_<hour>-<minutes>-<seconds>.html #(30)!
-    ├── pipeline_software_mqc_versions.yml #(31)!
     └── samplesheet.<extension> #(32)!
 ```
 
@@ -63,11 +63,11 @@ To explain the structure of the output directory, a simple example run consistin
 
 3. This folder contains all major outputs of the current family
 
-4. This folder will only be made when the `--automap` parameter has been used. It contains all output files from the automap process
+4. AutoMap runs by default unless `--disable_automap` is set. This folder contains all output files from the AutoMap process
 
 5. A specific folder containing postprocessing output generated for the caller used. This folder will be created for each caller provided to the `--callers` parameter
 
-6. This folder contains the files for the specified sample
+6. AutoMap output files for each sample in the family
 
 7. The BED file used to create the VCF file in this folder using the caller specified in the filename
 
@@ -109,7 +109,7 @@ To explain the structure of the output directory, a simple example run consistin
 
 26. This file is an HTML file that visualizes the timeline of the pipeline run
 
-27. This file is an HTML file that visualizes the trace of the pipeline run
+27. A tab-delimited text file containing the execution trace of the pipeline run
 
 28. The multiqc report containing all main statistics of the output data and tool versions
 

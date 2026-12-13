@@ -32,6 +32,10 @@
 
 ## Pipeline tools (in alphabetical order)
 
+- [AutoMap](https://pubmed.ncbi.nlm.nih.gov/33483494/)
+
+  > Quinodoz M, Peter VG, Bedoni N, Royer Bertrand B, Cisarova K, Salmaninejad A, Sepahi N, Rodrigues R, Piran M, Mojarrad M, Pasdar A, Biskup S, El-Asrag ME, Ali M, Inglehearn CF, Rivolta C. AutoMap is a high performance homozygosity mapping tool using next-generation sequencing data. Nat Commun. 2021 Jan 22;12(1):518. doi: 10.1038/s41467-020-20584-4. PubMed PMID: 33483494; PubMed Central PMCID: PMC7822854.
+
 - [BCFTools](https://pubmed.ncbi.nlm.nih.gov/21903627/)
 
   > Li H: A statistical framework for SNP calling, mutation discovery, association mapping and population genetical parameter estimation from sequencing data. Bioinformatics. 2011 Nov 1;27(21):2987-93. doi: 10.1093/bioinformatics/btr509. PubMed PMID: 21903627; PubMed Central PMCID: PMC3198575.
@@ -60,9 +64,9 @@
 
   > Brent S Pedersen, Aaron R Quinlan, Mosdepth: quick coverage calculation for genomes and exomes, Bioinformatics, Volume 34, Issue 5, 01 March 2018, Pages 867–868. doi: 10.1093/bioinformatics/btx699. PubMed PMID: 29096012. PubMed Central PMCID: PMC6030888.
 
-- [Msisensor-pro] (https://pubmed.ncbi.nlm.nih.gov/32171661/)
+- [MSIsensor-pro](https://pubmed.ncbi.nlm.nih.gov/32171661/)
 
-  > Peng Jia, Xiaofei Yang, Li Guo, Bowen Liu, Jiadong Lin, Hao Liang, et al. MSIsensor-pro: fast, accurate, and matched-normal-sample-free detection of microsatellite instability. Genomics Proteomics Bioinformatics 2020.2020 Feb;18(1):65-71. doi: 10.1016/j.gpb.2020.02.001. Epub 2020 Mar 12. PubMed PMID: PMC7393535.
+  > Peng Jia, Xiaofei Yang, Li Guo, Bowen Liu, Jiadong Lin, Hao Liang, et al. MSIsensor-pro: fast, accurate, and matched-normal-sample-free detection of microsatellite instability. Genomics Proteomics Bioinformatics. 2020 Feb;18(1):65-71. doi: 10.1016/j.gpb.2020.02.001. Epub 2020 Mar 12. PubMed PMID: 32171661; PubMed Central PMCID: PMC7393535.
 
 - [MultiQC](https://pubmed.ncbi.nlm.nih.gov/27312411/)
 
@@ -74,9 +78,9 @@
 
   > Li H, Handsaker B, Wysoker A, Fennell T, Ruan J, Homer N, Marth G, Abecasis G, Durbin R; 1000 Genome Project Data Processing Subgroup. The Sequence Alignment/Map format and SAMtools. Bioinformatics. 2009 Aug 15;25(16):2078-9. doi: 10.1093/bioinformatics/btp352. Epub 2009 Jun 8. PubMed PMID: 19505943; PubMed Central PMCID: PMC2723002.
 
-- [Somalier](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5499645/)
+- [Somalier](https://pubmed.ncbi.nlm.nih.gov/32664994/)
 
-  > Lee S, Lee S, Ouellette S, Park WY, Lee EA, Park PJ. NGSCheckMate: software for validating sample identity in next-generation sequencing studies within and across data types. Nucleic Acids Res. 2017 Jun 20;45(11):e103. doi: 10.1093/nar/gkx193. PMID: 28369524; PMCID: PMC5499645.
+  > Pedersen BS, Bhetariya PJ, Brown J, Kravitz SN, Marth G, Jensen RL, Bronner MP, Underhill HR, Quinlan AR. Somalier: rapid relatedness estimation for cancer and germline studies using efficient genome sketches. Genome Med. 2020 Jul 14;12(1):62. doi: 10.1186/s13073-020-00761-2. PubMed PMID: 32664994; PubMed Central PMCID: PMC7362625.
 
 - [Tabix](https://academic.oup.com/bioinformatics/article/27/5/718/262743)
 
