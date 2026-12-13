@@ -732,7 +732,7 @@ workflow SMALLVARIANTS {
                     def one_vcf = vcf.find { vcf_file -> vcf_file != [] } ?: []
                     def one_tbi = tbi.find { tbi_file -> tbi_file != [] } ?: []
                     def one_bed = bed.find { bed_file -> bed_file != [] } ?: []
-                    [ meta, one_vcf, one_tbi, one_bed ]
+                    [ meta.getGroupTarget(), one_vcf, one_tbi, one_bed ]
                 }
                 .branch { _meta, vcf, tbi, _bed ->
                     no_vcf: !vcf

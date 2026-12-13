@@ -110,7 +110,7 @@ workflow VCF_ANNOTATE_ENSEMBLVEP {
             }
             .groupTuple() // Group the VCFs which need to be concatenated
             .map { meta, vcfs, tbis ->
-                [ meta, vcfs, tbis ]
+                [ meta.getGroupTarget(), vcfs, tbis ]
             }
 
         BCFTOOLS_CONCAT(

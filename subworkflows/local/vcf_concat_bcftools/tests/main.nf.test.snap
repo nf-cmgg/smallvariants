@@ -4,15 +4,12 @@
             [
                 [
                     {
-                        "groupSize": 2,
-                        "groupTarget": {
-                            "id": "NA24143",
-                            "sample": "NA24143",
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143",
-                            "caller": "haplotypecaller",
-                            "split_count": 2
-                        }
+                        "id": "NA24143",
+                        "sample": "NA24143",
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143",
+                        "caller": "haplotypecaller",
+                        "split_count": 2
                     },
                     "variantsMD5:843352db8fe3f441ffa026dc72a30c35"
                 ]

@@ -4,15 +4,12 @@
             [
                 [
                     {
-                        "groupSize": 3,
-                        "groupTarget": {
-                            "id": "NA24143",
-                            "sample": "NA24143",
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143",
-                            "split_count": 3,
-                            "caller": "elprep"
-                        }
+                        "id": "NA24143",
+                        "sample": "NA24143",
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143",
+                        "split_count": 3,
+                        "caller": "elprep"
                     },
                     "variantsMD5:974ed65cfad6264db7c6589d6b7d7d74",
                     "g.vcf.gz.tbi"
@@ -21,15 +18,12 @@
             [
                 [
                     {
-                        "groupSize": 3,
-                        "groupTarget": {
-                            "id": "NA24143",
-                            "sample": "NA24143",
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143",
-                            "split_count": 3,
-                            "caller": "elprep"
-                        }
+                        "id": "NA24143",
+                        "sample": "NA24143",
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143",
+                        "split_count": 3,
+                        "caller": "elprep"
                     },
                     "NA24143.elprep.bcftools_stats.txt:md5,a71e6e794f12b8fd73d0d7132c524cc9"
                 ]
@@ -46,15 +40,12 @@
             [
                 [
                     {
-                        "groupSize": 3,
-                        "groupTarget": {
-                            "id": "NA24143",
-                            "sample": "NA24143",
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143",
-                            "split_count": 3,
-                            "caller": "elprep"
-                        }
+                        "id": "NA24143",
+                        "sample": "NA24143",
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143",
+                        "split_count": 3,
+                        "caller": "elprep"
                     },
                     "variantsMD5:974ed65cfad6264db7c6589d6b7d7d74",
                     "g.vcf.gz.tbi"
@@ -63,15 +54,12 @@
             [
                 [
                     {
-                        "groupSize": 3,
-                        "groupTarget": {
-                            "id": "NA24143",
-                            "sample": "NA24143",
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143",
-                            "split_count": 3,
-                            "caller": "elprep"
-                        }
+                        "id": "NA24143",
+                        "sample": "NA24143",
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143",
+                        "split_count": 3,
+                        "caller": "elprep"
                     },
                     "NA24143.elprep.bcftools_stats.txt:md5,a71e6e794f12b8fd73d0d7132c524cc9"
                 ]

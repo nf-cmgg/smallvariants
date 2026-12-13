@@ -17,7 +17,7 @@ workflow VCF_CONCAT_BCFTOOLS {
         }
         .groupTuple()
         .map { meta, vcfs, tbis ->
-            [ meta, vcfs, tbis.findAll { tbi -> tbi != [] }]
+            [ meta.getGroupTarget(), vcfs, tbis.findAll { tbi -> tbi != [] }]
         }
         .set { ch_concat_input }
 

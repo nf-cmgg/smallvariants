@@ -50,7 +50,7 @@ workflow GVCF_JOINT_GENOTYPE_GATK4 {
         .groupTuple()
         .combine(GAWK.out.output.map { _meta, bed -> bed })
         .map { meta, gvcfs, tbis, bed ->
-            [ meta, gvcfs, tbis, bed, [], [] ]
+            [ meta.getGroupTarget(), gvcfs, tbis, bed, [], [] ]
         }
 
     GATK4_GENOMICSDBIMPORT(
@@ -77,6 +77,7 @@ workflow GVCF_JOINT_GENOTYPE_GATK4 {
                 [ groupKey(new_meta, meta.family_samples.tokenize(",").size()), bed ]
             }
             .groupTuple()
+            .map { meta, beds -> [ meta.getGroupTarget(), beds ] }
 
         MERGE_BEDS(
             ch_merge_beds_input,

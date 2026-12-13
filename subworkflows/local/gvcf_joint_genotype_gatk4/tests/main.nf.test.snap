@@ -4,28 +4,22 @@
             [
                 [
                     {
-                        "groupSize": 1,
-                        "groupTarget": {
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143,NA24149",
-                            "caller": "haplotypecaller",
-                            "id": "Ashkenazim",
-                            "split_count": 1
-                        }
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143,NA24149",
+                        "caller": "haplotypecaller",
+                        "id": "Ashkenazim",
+                        "split_count": 1
                     },
                     "variantsMD5:d73526a383f2ff1cc784209187b2027f",
                     "vcf.gz.tbi"
                 ],
                 [
                     {
-                        "groupSize": 2,
-                        "groupTarget": {
-                            "family": "NA24385",
-                            "family_samples": "NA24385",
-                            "caller": "haplotypecaller",
-                            "id": "NA24385",
-                            "split_count": 2
-                        }
+                        "family": "NA24385",
+                        "family_samples": "NA24385",
+                        "caller": "haplotypecaller",
+                        "id": "NA24385",
+                        "split_count": 2
                     },
                     "variantsMD5:4ffd515511f59e3561e3fb1b046d7675",
                     "vcf.gz.tbi"
@@ -43,14 +37,11 @@
             [
                 [
                     {
-                        "groupSize": 1,
-                        "groupTarget": {
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143",
-                            "caller": "haplotypecaller",
-                            "id": "Ashkenazim",
-                            "split_count": 1
-                        }
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143",
+                        "caller": "haplotypecaller",
+                        "id": "Ashkenazim",
+                        "split_count": 1
                     },
                     "variantsMD5:4c6db9171912bcbbaefeec2a24968a",
                     "vcf.gz.tbi"
@@ -65,9 +56,7 @@
     },
     "gvcf_joint_genotype_gatk4 - only_merge": {
         "content": [
-            [
-                
-            ]
+            []
         ],
         "timestamp": "2024-11-05T11:43:25.386070284",
         "meta": {
@@ -80,14 +69,11 @@
             [
                 [
                     {
-                        "groupSize": 1,
-                        "groupTarget": {
-                            "family": "Ashkenazim",
-                            "family_samples": "NA24143,NA24149",
-                            "caller": "haplotypecaller",
-                            "id": "Ashkenazim",
-                            "split_count": 1
-                        }
+                        "family": "Ashkenazim",
+                        "family_samples": "NA24143,NA24149",
+                        "caller": "haplotypecaller",
+                        "id": "Ashkenazim",
+                        "split_count": 1
                     },
                     "variantsMD5:d73526a383f2ff1cc784209187b2027f",
                     "vcf.gz.tbi"

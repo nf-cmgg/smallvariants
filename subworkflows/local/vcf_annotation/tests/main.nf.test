@@ -48,7 +48,7 @@ nextflow_workflow {
             assertAll(
                 { assert workflow.success },
                 { assert snapshot(
-                    workflow.out.annotated_vcfs.collect { [ it[0].groupTarget, it[1][-7..-1] ]},
+                    workflow.out.annotated_vcfs.collect { [ it[0], it[1][-7..-1] ]},
                     workflow.out.reports
                 ).match() }
             )
@@ -95,7 +95,7 @@ nextflow_workflow {
             assertAll(
                 { assert workflow.success },
                 { assert snapshot(
-                    workflow.out.annotated_vcfs.collect { [ it[0].groupTarget, it[1][-7..-1] ] },
+                    workflow.out.annotated_vcfs.collect { [ it[0], it[1][-7..-1] ] },
                     workflow.out.reports
                 ).match() }
             )
