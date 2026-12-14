@@ -13,14 +13,7 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
-include { getGenomeAttribute } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
-
-/*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    IMPORT FUNCTIONS / MODULES / SUBWORKFLOWS / WORKFLOWS
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-*/
-
+include { getGenomeAttribute      } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
 include { SMALLVARIANTS           } from './workflows/smallvariants'
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_cmgg_smallvariants_pipeline'
@@ -76,7 +69,7 @@ params {
     // Do not load the iGenomes reference config.
     igenomes_ignore: Boolean = false
 
-    // Path to the MSI baseline VCF file.
+    // Path to the MSI baseline file.
     msi_baseline: Path? = getGenomeAttribute('msi_baseline', params.genomes, params.genome)
 
     // The amount of scattering that should happen per sample.
@@ -116,7 +109,7 @@ params {
     dbsnp_tbi: Path? = getGenomeAttribute('dbsnp_tbi', params.genomes, params.genome)
 
     // Path to the VCF file with sites for Somalier to use.
-    somalier_sites: Path? = getGenomeAttribute('somalier_sites', params.genomes, params.genome)
+    somalier_sites: Path = getGenomeAttribute('somalier_sites', params.genomes, params.genome)
 
     // Only call the variants without doing any post-processing.
     only_call: Boolean = false
@@ -127,7 +120,7 @@ params {
     // Output the genomicsDB together with the joint-genotyped VCF.
     output_genomicsdb: Boolean = false
 
-    // A comma delimited string of the available callers. Current options are: `haplotypecaller` and `vardict`.
+    // A comma delimited string of the available callers. Current options are: `haplotypecaller`, `vardict`, and `elprep`.
     callers: String = 'haplotypecaller'
 
     // The minimum allele frequency for VarDict when no `vardict_min_af` is supplied in the samplesheet.
@@ -196,9 +189,6 @@ params {
     // Do not use coloured log outputs.
     monochrome_logs: Boolean = false
 
-    // Incoming hook URL for messaging service
-    hook_url: String?
-
     // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
     multiqc_title: String?
 
@@ -261,9 +251,6 @@ params {
 
     // Use the AlphaMissense plugin with Ensembl VEP.
     vep_alphamissense: Boolean = false
-
-    // The version of the VEP tool to be used.
-    vep_version: Float = 105.0
 
     // The version of the VEP cache to be used.
     vep_cache_version: Integer = 105
@@ -343,8 +330,7 @@ workflow {
         // Check if a genome is given
         if (!params.genome) { error("A genome should be supplied for annotation (use --genome)") }
 
-        // Check if the VEP versions were given
-        if (!params.vep_version) { error("A VEP version should be supplied for annotation (use --vep_version)") }
+        // Check if the VEP cache version was given
         if (!params.vep_cache_version) { error("A VEP cache version should be supplied for annotation (use --vep_cache_version)") }
 
         // Check if a species is entered
@@ -358,7 +344,7 @@ workflow {
 
     def callers = params.callers.tokenize(",")
     callers.each { caller ->
-        if(!(caller in available_callers)) { error("\"${caller}\" is not a supported callers please use one or more of these instead: ${available_callers.join(', ')}") }
+        if(!(caller in available_callers)) { error("\"${caller}\" is not a supported caller, please use one or more of these instead: ${available_callers.join(', ')}") }
     }
 
     /*
@@ -452,7 +438,6 @@ workflow {
         params.vep_eog,
         params.vep_alphamissense,
         params.vep_maxentscan,
-        params.mosdepth_slow,
 
         // Value inputs
         params.genome,
@@ -471,7 +456,7 @@ workflow {
         params.plaintext_email,
         params.outdir,
         params.monochrome_logs,
-        SMALLVARIANTS.out.multiqc_report.toList()
+        SMALLVARIANTS.out.multiqc_report.map { _meta, report -> report }
     )
 
     publish:
@@ -490,7 +475,7 @@ workflow {
     joint_beds          = SMALLVARIANTS.out.joint_beds
     final_reports       = SMALLVARIANTS.out.final_reports
     automap             = SMALLVARIANTS.out.automap.map { meta, dir -> [ meta, files("${dir.toUriString()}/**") ] }.transpose(by:1)
-    updio               = SMALLVARIANTS.out.updio
+    updio               = SMALLVARIANTS.out.updio.map { meta, dir -> [ meta, files("${dir.toUriString()}/**") ] }.transpose(by:1)
     multiqc             = SMALLVARIANTS.out.multiqc_report
     multiqc_data        = SMALLVARIANTS.out.multiqc_data
 }
@@ -498,8 +483,8 @@ workflow {
 output {
     merged_crams {
         path { meta, cram, crai ->
-            cram >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.cram"
-            crai >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.cram.crai"
+            cram >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.${cram.extension}"
+            crai >> "${meta.family}/${meta.id}_${params.unique_out}/${meta.id}.${cram.extension}.${crai.extension}"
         }
         enabled !params.skip_merged_cram_output
     }
@@ -551,8 +536,8 @@ output {
     automap { path { meta, automap_file ->
         automap_file >> "${meta.family}/output_${params.unique_out}/automap/${meta.caller}/${automap_file.name}"
     } }
-    updio { path { meta, updio ->
-        updio >> "${meta.family}/output_${params.unique_out}/updio/${meta.caller}${params.updio_regions ? '.filtered' : ''}"
+    updio { path { meta, updio_file ->
+        updio_file >> "${meta.family}/output_${params.unique_out}/updio/${meta.caller}${params.updio_regions ? '.filtered' : ''}/${updio_file.name}"
     } }
     multiqc { path { _meta, report ->
         report >> "${params.unique_out}/multiqc_report.html"

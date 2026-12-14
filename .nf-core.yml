@@ -27,7 +27,7 @@ lint:
     - LICENSE
   multiqc_config:
     - report_comment
-nf_core_version: 4.0.2
+nf_core_version: 4.2.2
 repository_type: pipeline
 org_path: nf-cmgg
 template:

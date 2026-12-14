@@ -59,10 +59,13 @@ workflow VCF_UPD_UPDIO {
 
 def get_family_data_from_ped(meta, ped) {
     def output = []
+    def missing = ["0", "-9"]
     ped.readLines().each { line ->
-        if(line.startsWith("#")) { return }
-        def split_line = line.split("\t")
-        if(split_line[1] != "0" && split_line[2] != "0" && split_line[3] != "0") {
+        def trimmed = line.trim()
+        if (!trimmed || trimmed.startsWith("#")) { return }
+        def split_line = trimmed.split(/\s+/)
+        if (split_line.size() < 4) { return }
+        if (!(split_line[1] in missing) && !(split_line[2] in missing) && !(split_line[3] in missing)) {
             output.add(meta + [child:split_line[1], father:split_line[2], mother:split_line[3]])
         }
     }

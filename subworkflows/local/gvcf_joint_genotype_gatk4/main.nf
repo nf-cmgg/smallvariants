@@ -7,9 +7,7 @@ include { MERGE_BEDS             } from '../../../modules/local/merge_beds'
 include { GAWK                   } from '../../../modules/nf-core/gawk/main'
 include { GATK4_GENOMICSDBIMPORT } from '../../../modules/nf-core/gatk4/genomicsdbimport/main'
 include { GATK4_GENOTYPEGVCFS    } from '../../../modules/nf-core/gatk4/genotypegvcfs/main'
-include { BEDTOOLS_SPLIT         } from '../../../modules/nf-core/bedtools/split/main'
 include { BCFTOOLS_QUERY         } from '../../../modules/nf-core/bcftools/query/main'
-include { BCFTOOLS_STATS         } from '../../../modules/nf-core/bcftools/stats/main'
 
 include { INPUT_SPLIT_BEDTOOLS   } from '../input_split_bedtools/main'
 include { VCF_CONCAT_BCFTOOLS    } from '../vcf_concat_bcftools/main'
@@ -52,7 +50,7 @@ workflow GVCF_JOINT_GENOTYPE_GATK4 {
         .groupTuple()
         .combine(GAWK.out.output.map { _meta, bed -> bed })
         .map { meta, gvcfs, tbis, bed ->
-            [ meta, gvcfs, tbis, bed, [], [] ]
+            [ meta.getGroupTarget(), gvcfs, tbis, bed, [], [] ]
         }
 
     GATK4_GENOMICSDBIMPORT(
@@ -79,6 +77,7 @@ workflow GVCF_JOINT_GENOTYPE_GATK4 {
                 [ groupKey(new_meta, meta.family_samples.tokenize(",").size()), bed ]
             }
             .groupTuple()
+            .map { meta, beds -> [ meta.getGroupTarget(), beds ] }
 
         MERGE_BEDS(
             ch_merge_beds_input,

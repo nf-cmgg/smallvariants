@@ -35,13 +35,13 @@ workflow CRAM_CALL_GATK4 {
             }
             .tap { ch_original }
             .groupTuple()
-            .map { meta, cram, crai, beds ->
-                [ meta, cram.unique()[0], crai.unique()[0], beds ]
+            .map { meta, cram, crai, _beds ->
+                [ meta.getGroupTarget(), cram.unique()[0], crai.unique()[0] ]
             }
             .set { ch_dragstr_input }
 
         GATK4_CALIBRATEDRAGSTRMODEL(
-            ch_dragstr_input.map { meta, cram, crai, _beds -> [ meta, cram, crai ] },
+            ch_dragstr_input,
             ch_fasta.map { _meta, fasta -> fasta },
             ch_fai.map { _meta, fai -> fai },
             ch_dict.map { _meta, dict -> dict },
@@ -49,6 +49,7 @@ workflow CRAM_CALL_GATK4 {
         )
 
         ch_cram_models = ch_original
+            .map { meta, cram, crai, bed -> [ meta.getGroupTarget(), cram, crai, bed ] }
             .combine(GATK4_CALIBRATEDRAGSTRMODEL.out.dragstr_model, by: 0)
             .map { meta, cram, crai, bed, dragstr_model ->
                 def new_meta = meta + [id:bed.baseName]

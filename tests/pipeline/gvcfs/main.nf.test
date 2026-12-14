@@ -13,7 +13,7 @@ nextflow_pipeline {
         when {
             params {
                 outdir = "${outputDir}"
-                input = "${baseDir}/tests/inputs/samplesheet_gvcf.csv"
+                input = "${projectDir}/tests/inputs/samplesheet_gvcf.csv"
             }
         }
 
@@ -37,17 +37,4 @@ nextflow_pipeline {
 
     }
 
-}
-
-def getRecursiveFileNames(fileOrDir, outputDir) {
-    if(file(fileOrDir.toString()).isDirectory()) {
-        return fileOrDir.list().collect { Utils.getRecursiveFileNames(it, outputDir) }
-    }
-    return fileOrDir.toString().replace("${outputDir}/", "")
-}
-
-def getDynamicOutputName() {
-    def Map nfcoreYaml = new groovy.yaml.YamlSlurper().parseText(file(".nf-core.yml").text)
-    def date = new java.text.SimpleDateFormat("yyyy_MM_dd").format(new Date())
-    return "v${nfcoreYaml.template.version.replace('.', '_')}_${date}" as String
 }

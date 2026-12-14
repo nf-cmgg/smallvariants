@@ -1,5 +1,5 @@
 //
-// Run UPDio analysis
+// Run AutoMap ROH analysis
 //
 
 include { AUTOMAP_REPEATS    } from '../../../modules/local/automap/repeats/main'
@@ -13,13 +13,13 @@ workflow VCF_ROH_AUTOMAP {
         val_genome  // value: [mandatory] => The genome to be used by automap
     main:
 
-    def hg_genome = val_genome == "GRCh38" ? "hg38" : val_genome == "GRCh37" ? "hg19" : val_genome
+    def hg_genome = val_genome == "GRCh38" ? "hg38" : val_genome
 
-    if(!["hg38", "hg19"].contains(hg_genome)) {
-        error("Genome '${hg_genome}' is not supported by automap. Available options are hg38/GRCh38 or hg19/GRCh37.")
+    if (hg_genome != "hg38") {
+        error("Genome '${val_genome}' is not supported by automap. Only hg38/GRCh38 is supported.")
     }
 
-    // Merge the repeat BED files from the container if no container has been given
+    // Merge the repeat BED files from the container if none were provided
     def ch_valid_repeats = channel.empty()
     if (!ch_repeats) {
         AUTOMAP_REPEATS(

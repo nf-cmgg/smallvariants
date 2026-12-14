@@ -34,17 +34,18 @@ workflow CRAM_PREPARE_SAMTOOLS_BEDTOOLS {
         .groupTuple()
         .branch { meta, cram, crai ->
             multiple: cram.size() > 1
-                return [meta.target, cram, []]
+                return [meta.getGroupTarget(), cram, []]
             single:   cram.size() == 1
-                return [meta.target, cram[0], crai[0]]
+                return [meta.getGroupTarget(), cram[0], crai[0]]
         }
 
     SAMTOOLS_MERGE(
         ch_cram_branch.multiple,
-        ch_fasta.join(ch_fai).map { meta, fasta, fai -> [ meta, fasta, fai, [] ] }.collect()
+        ch_fasta.join(ch_fai, failOnMismatch: true, failOnDuplicate: true).map { meta, fasta, fai -> [ meta, fasta, fai, [] ] }.collect()
     )
 
     def ch_merged_crams = SAMTOOLS_MERGE.out.cram
+        .mix(SAMTOOLS_MERGE.out.bam)
         .join(SAMTOOLS_MERGE.out.index, failOnDuplicate: true, failOnMismatch: true)
 
     //
@@ -74,11 +75,21 @@ workflow CRAM_PREPARE_SAMTOOLS_BEDTOOLS {
 
     def ch_ready_bams = channel.empty()
     if(output_bam) {
+        def ch_convert_branch = ch_ready_crams
+            .branch { meta, alignment, index ->
+                bam: alignment.extension == 'bam'
+                    return [ meta, alignment, index ]
+                cram: true
+                    return [ meta, alignment, index ]
+            }
+
         SAMTOOLS_CONVERT(
-            ch_ready_crams,
-            ch_fasta.join(ch_fai).collect(),
+            ch_convert_branch.cram,
+            ch_fasta.join(ch_fai, failOnMismatch: true, failOnDuplicate: true).collect(),
         )
-        ch_ready_bams = SAMTOOLS_CONVERT.out.bam.join(SAMTOOLS_CONVERT.out.bai, failOnDuplicate:true, failOnMismatch:true)
+        ch_ready_bams = SAMTOOLS_CONVERT.out.bam
+            .join(SAMTOOLS_CONVERT.out.bai, failOnDuplicate:true, failOnMismatch:true)
+            .mix(ch_convert_branch.bam)
     }
 
     //
@@ -97,9 +108,9 @@ workflow CRAM_PREPARE_SAMTOOLS_BEDTOOLS {
             // sample contains an ROI file
             def output_roi = roi.findAll { entry -> entry != [] }
             found:      output_roi.size() > 0
-                return [ meta.target, output_roi ]
+                return [ meta.getGroupTarget(), output_roi ]
             missing:    output_roi.size() == 0
-                return [ meta.target, [] ]
+                return [ meta.getGroupTarget(), [] ]
         }
 
     MERGE_ROI_SAMPLE(

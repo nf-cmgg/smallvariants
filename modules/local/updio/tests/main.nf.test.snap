@@ -5,8 +5,8 @@
                 "updio": [
                     [
                         {
-                            "id": "test",
-                            "child": "NA24385"
+                            "child": "NA24385",
+                            "id": "test"
                         },
                         [
                             "NA24385.events_list:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -25,10 +25,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-02-19T13:32:04.129921838",
+        "timestamp": "2026-12-13T10:30:47.541089",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     },
     "homo_sapiens - vcf, tbi, []": {
@@ -37,8 +37,8 @@
                 "updio": [
                     [
                         {
-                            "id": "test",
-                            "child": "NA24385"
+                            "child": "NA24385",
+                            "id": "test"
                         },
                         [
                             "NA24385.events_list:md5,4a26c133ef193d31eddfd18dae94f0a0",
@@ -57,10 +57,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-02-19T13:31:55.734364071",
+        "timestamp": "2026-12-13T10:30:34.194357",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     }
 }

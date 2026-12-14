@@ -7,8 +7,10 @@ workflow VCF_DBSNP_VCFANNO {
         ch_dbsnp_tbi         // channel: [optional]  [ val(meta), path(tbi) ] => the dbsnp vcf index file
 
     main:
-    def ch_vcfanno_toml = ch_dbsnp.map { _meta, dbsnp -> [ get_vcfanno_config(dbsnp) ] }
-        .collect()
+    def ch_vcfanno_toml = ch_dbsnp
+        .map { _meta, dbsnp -> file("${projectDir}/assets/dbsnp.toml").text.replace("DBSNP_FILE", dbsnp.name) }
+        .collectFile(name: 'dbsnp.toml')
+        .first()
 
     def ch_vcfanno_resources = ch_dbsnp.map { _meta, dbsnp -> dbsnp }
         .combine(ch_dbsnp_tbi.map { _meta, tbi -> tbi })
@@ -26,12 +28,4 @@ workflow VCF_DBSNP_VCFANNO {
 
     emit:
     vcfs = ch_vcfs          // channel: [ val(meta), path(vcf), path(tbi) ]
-}
-
-def get_vcfanno_config(vcf) {
-    def old_toml = projectDir.resolve("assets/dbsnp.toml")
-    def new_toml = workDir.resolve("vcfanno/dbsnp.toml")
-    old_toml.copyTo(new_toml.toUriString())
-    new_toml.text = old_toml.text.replace("DBSNP_FILE", vcf.getName())
-    return new_toml
 }

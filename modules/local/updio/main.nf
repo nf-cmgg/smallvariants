@@ -1,5 +1,5 @@
 process UPDIO {
-    tag "$meta.id"
+    tag "$meta.id - $meta.child"
     label 'process_single'
 
     // WARN: Version information not provided by tool on CLI. Please update this string when bumping container versions.

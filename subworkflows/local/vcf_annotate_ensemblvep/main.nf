@@ -6,7 +6,6 @@ include { ENSEMBLVEP_VEP         } from '../../../modules/nf-core/ensemblvep/vep
 include { BCFTOOLS_PLUGINSCATTER } from '../../../modules/nf-core/bcftools/pluginscatter/main'
 include { BCFTOOLS_CONCAT        } from '../../../modules/nf-core/bcftools/concat/main'
 include { BCFTOOLS_SORT          } from '../../../modules/nf-core/bcftools/sort/main'
-include { ENSEMBLVEP_DOWNLOAD } from '../../../modules/nf-core/ensemblvep/download/main.nf'
 
 workflow VCF_ANNOTATE_ENSEMBLVEP {
     take:
@@ -59,7 +58,7 @@ workflow VCF_ANNOTATE_ENSEMBLVEP {
                 // If multiple files are created, a list will be made as output of the process
                 // So if the output isn't a list, there is always one file and if there is a list,
                 // the amount of files in the list gets counted by .size()
-                def is_list = vcfs instanceof ArrayList
+                def is_list = vcfs instanceof List
                 def count = is_list ? vcfs.size() : 1
                 [ meta, is_list ? vcfs : [vcfs], count ]
                 // Channel containing the list of VCFs and the size of this list
@@ -68,7 +67,7 @@ workflow VCF_ANNOTATE_ENSEMBLVEP {
             .combine(ch_input.custom, by: 0) // Re-add the sample specific custom files
             .multiMap { meta, vcf, count, custom_files ->
                 // Define the new ID. The `_annotated` is to disambiguate the VEP output with its input
-                def new_id = "${meta.id}${vcf.name.replace(meta.id,"").tokenize(".")[0]}_annotated" as String
+                def new_id = "${vcf.name.replaceFirst(/\.(vcf|bcf)(\.gz)?$/, '')}_annotated" as String
 
                 // Create channels: one with the VEP input and one with the original ID and count of scattered VCFs
                 input:  [ meta + [id:new_id], vcf, custom_files ]
@@ -111,7 +110,7 @@ workflow VCF_ANNOTATE_ENSEMBLVEP {
             }
             .groupTuple() // Group the VCFs which need to be concatenated
             .map { meta, vcfs, tbis ->
-                [ meta, vcfs, tbis ]
+                [ meta.getGroupTarget(), vcfs, tbis ]
             }
 
         BCFTOOLS_CONCAT(

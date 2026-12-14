@@ -72,7 +72,7 @@ table_cond_formatting_rules:
       - lt: 30.0
     fail:
       - gt: 30.0
-        eq: 30.0
+      - eq: 30.0
 
 table_cond_formatting_colours:
   - pass: "#2ecc71"

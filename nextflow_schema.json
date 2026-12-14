@@ -123,6 +123,7 @@
                 },
                 "igenomes_base": {
                     "type": "string",
+                    "default": "/references",
                     "description": "Directory / URL base for iGenomes references.",
                     "fa_icon": "fas fa-cloud-download-alt",
                     "hidden": true
@@ -139,7 +140,7 @@
                     "format": "file-path",
                     "exists": true,
                     "pattern": "^\\S+\\.list$",
-                    "description": "Path to the MSI baseline VCF file."
+                    "description": "Path to the MSI baseline file."
                 }
             },
             "required": ["fasta"]
@@ -148,7 +149,6 @@
             "title": "Pipeline specific parameters",
             "type": "object",
             "description": "Parameters that define how the pipeline works",
-            "default": "",
             "required": ["scatter_count", "somalier_sites"],
             "properties": {
                 "scatter_count": {
@@ -224,7 +224,7 @@
                     "type": "string",
                     "fa_icon": "far fa-file-alt",
                     "description": "Path to the VCF file with sites for Somalier to use.",
-                    "pattern": "^\\S+\\.vcf\\.gz",
+                    "pattern": "^\\S+\\.vcf\\.gz$",
                     "format": "file-path",
                     "exists": true
                 },
@@ -242,14 +242,15 @@
                 },
                 "callers": {
                     "type": "string",
-                    "description": "A comma delimited string of the available callers. Current options are: `haplotypecaller` and `vardict`.",
+                    "description": "A comma delimited string of the available callers. Current options are: `haplotypecaller`, `vardict`, and `elprep`.",
                     "default": "haplotypecaller"
                 },
                 "vardict_min_af": {
                     "type": "number",
                     "description": "The minimum allele frequency for VarDict when no `vardict_min_af` is supplied in the samplesheet.",
                     "default": 0.1,
-                    "minimum": 0
+                    "minimum": 0,
+                    "maximum": 1
                 },
                 "normalize": {
                     "type": "boolean",
@@ -280,13 +281,15 @@
                 },
                 "automap_repeats": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "BED file with repeat regions in the genome.",
-                    "help_text": "This file will be automatically generated for hg38/GRCh38 and hg19/GRCh37 when this parameter has not been given.",
+                    "help_text": "This file will be automatically generated for hg38/GRCh38 when this parameter has not been given.",
                     "pattern": "^\\S+\\.bed$",
                     "exists": true
                 },
                 "automap_panel": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "TXT file with gene panel regions to be used by AutoMap.",
                     "help_text": "By default the CMGG gene panel list will be used.",
                     "pattern": "^\\S+\\.txt$",
@@ -294,6 +297,7 @@
                 },
                 "updio_regions": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "BED file with regions to be used by UPDio.",
                     "pattern": "^\\S+\\.bed$",
                     "exists": true
@@ -311,7 +315,7 @@
                     "type": "integer",
                     "description": "The lowest callable coverage to determine callable regions.",
                     "default": 5,
-                    "minimum": 0
+                    "minimum": 3
                 },
                 "unique_out": {
                     "type": "string",
@@ -424,12 +428,6 @@
                     "fa_icon": "fas fa-palette",
                     "hidden": true
                 },
-                "hook_url": {
-                    "type": "string",
-                    "description": "Incoming hook URL for messaging service",
-                    "fa_icon": "fas fa-people-group",
-                    "help_text": "Incoming hook URL for messaging service. Currently, MS Teams and Slack are supported."
-                },
                 "multiqc_title": {
                     "type": "string",
                     "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
@@ -443,11 +441,13 @@
                 },
                 "multiqc_logo": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "Custom logo file to supply to MultiQC. File name must also be set in the MultiQC config file",
                     "fa_icon": "fas fa-image"
                 },
                 "multiqc_methods_description": {
                     "type": "string",
+                    "format": "file-path",
                     "description": "Custom MultiQC yaml file containing HTML including a methods description.",
                     "fa_icon": "fas fa-cog"
                 },
@@ -467,7 +467,7 @@
                 },
                 "trace_report_suffix": {
                     "type": "string",
-                    "fa_icon": "far calendar",
+                    "fa_icon": "far fa-calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
                 },
@@ -489,7 +489,6 @@
             "title": "Annotation parameters",
             "type": "object",
             "description": "Parameters to configure Ensembl VEP and VCFanno",
-            "default": "",
             "properties": {
                 "vep_chunk_size": {
                     "type": "integer",
@@ -555,12 +554,6 @@
                     "description": "Use the AlphaMissense plugin with Ensembl VEP.",
                     "fa_icon": "fas fa-question-circle",
                     "help_text": "The '--alphamissense' and '--alphamissense_tbi' parameters need to be specified when using this parameter."
-                },
-                "vep_version": {
-                    "type": "number",
-                    "default": 105.0,
-                    "description": "The version of the VEP tool to be used.",
-                    "fa_icon": "fas fa-code-branch"
                 },
                 "vep_cache_version": {
                     "type": "integer",

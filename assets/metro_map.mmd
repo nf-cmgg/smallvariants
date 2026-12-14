@@ -1,0 +1,187 @@
+%%metro title: nf-cmgg/smallvariants
+%%metro logo: ../assets/CMGG_logo.png
+%%metro logo_scale: 0.7
+%%metro legend: bl
+%%metro line_order: definition
+%%metro center_ports: true
+%%metro diamond_style: symmetric
+%%metro section_x_gap: 75
+%%metro section_y_gap: 95
+
+%%metro line: gvcf | gVCF input | #e69f00
+%%metro line: hc | HaplotypeCaller | #2db572
+%%metro line: elprep | elPrep | #0570b0
+%%metro line: vardict | VarDict | #d62728
+%%metro line: vcf | VCF input | #756bb1
+
+%%metro files: cram_in | CRAM/BAM | Alignments
+%%metro file: roi_in | BED | ROI
+%%metro files: gvcf_in | gVCF | gVCFs
+%%metro file: vcf_in | VCF | Family VCF
+%%metro file: ped_in | PED | Pedigree
+%%metro files: msi_out | TSV | MSI
+%%metro file: vcf_out | VCF | Annotated VCF
+%%metro files: val_out | ROC | Validation
+%%metro file: db_out | DB | Gemini
+%%metro files: updio_out | TSV | UPDio
+%%metro files: automap_out | TSV/PDF | AutoMap
+%%metro file: report_out | HTML | MultiQC
+
+%%metro off_track: roi_in, vcf_in, ped_in, vcf_out
+
+%%metro grid: prep | 0,0
+%%metro grid: calling | 1,0
+%%metro grid: genotyping | 2,0
+%%metro grid: postproc | 2,1
+%%metro grid: annotation | 1,1
+%%metro grid: downstream | 0,1
+
+graph LR
+    subgraph prep [Sample Preparation]
+        %%metro exit: right | hc, elprep, vardict
+        cram_in[ ]
+        roi_in[ ]
+        samtools_merge[SAMtools merge]
+        samtools_index[SAMtools index]
+        mosdepth[Mosdepth]
+        process_beds[Process BEDs]
+        bedtools_split[BEDtools split]
+        samtools_convert[SAMtools convert]
+        msisensor[MSIsensor-pro]
+        msi_out[ ]
+
+        cram_in -->|hc,elprep,vardict| samtools_merge
+        samtools_merge -->|hc,elprep,vardict| samtools_index
+        samtools_index -->|hc,elprep,vardict| mosdepth
+        roi_in -->|hc,elprep,vardict| mosdepth
+        mosdepth -->|hc,elprep,vardict| process_beds
+        process_beds -->|hc,elprep,vardict| bedtools_split
+        samtools_index -->|elprep,vardict| samtools_convert
+        samtools_convert -->|elprep,vardict| bedtools_split
+        samtools_index -->|hc,elprep,vardict| msisensor
+        msisensor -->|hc,elprep,vardict| msi_out
+    end
+
+    subgraph calling [Variant Calling]
+        %%metro entry: left | hc, elprep, vardict
+        %%metro exit: right | hc, elprep, vardict
+        dragstr[DragSTR model]
+        haplotypecaller[GATK4 HaplotypeCaller]
+        concat_hc[BCFtools concat]
+        elprep_filter[elPrep]
+        concat_elprep[BCFtools concat]
+        dbsnp_elprep[VCFanno dbSNP]
+        gvcf_stats[BCFtools stats]
+        vardictjava[VarDictJava]
+        concat_vardict[BCFtools concat]
+        dbsnp_vardict[VCFanno dbSNP]
+
+        dragstr -->|hc| haplotypecaller
+        haplotypecaller -->|hc| concat_hc
+        concat_hc -->|hc| gvcf_stats
+        elprep_filter -->|elprep| concat_elprep
+        concat_elprep -->|elprep| dbsnp_elprep
+        dbsnp_elprep -->|elprep| gvcf_stats
+        vardictjava -->|vardict| concat_vardict
+        concat_vardict -->|vardict| dbsnp_vardict
+    end
+
+    subgraph genotyping [Joint Genotyping]
+        %%metro entry: left | hc, elprep, vardict
+        %%metro exit: right | gvcf, hc, elprep, vardict
+        gvcf_in[ ]
+        tabix_gvcf[Tabix]
+        genomicsdb[GATK4 GenomicsDBImport]
+        family_beds[Family BEDs]
+        genotypegvcfs[GATK4 GenotypeGVCFs]
+        concat_joint[BCFtools concat]
+        _vd1[hidden]
+        _vd2[hidden]
+
+        gvcf_in -->|gvcf| tabix_gvcf
+        tabix_gvcf -->|gvcf| genomicsdb
+        tabix_gvcf -->|gvcf| family_beds
+        genomicsdb -->|hc,elprep,gvcf| genotypegvcfs
+        family_beds -->|hc,elprep,gvcf| genotypegvcfs
+        genotypegvcfs -->|hc,elprep,gvcf| concat_joint
+        _vd1 -->|vardict| _vd2
+    end
+
+    subgraph postproc [Post-processing]
+        %%metro direction: RL
+        %%metro entry: right | gvcf, hc, elprep, vardict
+        %%metro exit: left | gvcf, hc, elprep, vardict, vcf
+        vcf_in[ ]
+        tabix_vcf[Tabix & query]
+        vcf_stats[BCFtools stats]
+        bcftools_filter[BCFtools filter]
+        bcftools_norm[BCFtools norm]
+        ped_in[ ]
+        somalier[Somalier]
+        ped_header[RTG pedfilter & annotate]
+
+        vcf_in -->|vcf| tabix_vcf
+        tabix_vcf -->|vcf| vcf_stats
+        vcf_stats -->|hc,elprep,gvcf,vardict,vcf| bcftools_filter
+        bcftools_filter -->|hc,elprep,gvcf,vardict,vcf| bcftools_norm
+        bcftools_norm -->|hc,elprep,gvcf,vardict,vcf| somalier
+        ped_in -->|hc,elprep,gvcf,vardict,vcf| somalier
+        somalier -->|hc,elprep,gvcf,vardict,vcf| ped_header
+    end
+
+    subgraph annotation [Annotation]
+        %%metro direction: RL
+        %%metro entry: right | gvcf, hc, elprep, vardict, vcf
+        %%metro exit: left | gvcf, hc, elprep, vardict, vcf
+        scatter_vep[BCFtools scatter]
+        vep[Ensembl VEP]
+        sort_vep[BCFtools concat & sort]
+        vcfanno[VCFanno]
+        vcf_out[ ]
+
+        scatter_vep -->|hc,elprep,gvcf,vardict,vcf| vep
+        vep -->|hc,elprep,gvcf,vardict,vcf| sort_vep
+        sort_vep -->|hc,elprep,gvcf,vardict,vcf| vcfanno
+        vcfanno -->|hc,elprep,gvcf,vardict,vcf| vcf_out
+    end
+
+    subgraph downstream [Downstream & Reporting]
+        %%metro direction: RL
+        %%metro entry: right | gvcf, hc, elprep, vardict, vcf
+        vcf2db[VCF2DB]
+        db_out[ ]
+        vcfeval[RTG vcfeval]
+        val_out[ ]
+        updio[UPDio]
+        updio_out[ ]
+        automap[AutoMap]
+        automap_out[ ]
+        multiqc[MultiQC]
+        report_out[ ]
+
+        vcf2db -->|gvcf,hc,elprep,vardict,vcf| db_out
+        vcfeval -->|hc,elprep,vardict| val_out
+        updio -->|gvcf,hc,elprep,vardict,vcf| updio_out
+        automap -->|gvcf,hc,elprep,vardict,vcf| automap_out
+        multiqc -->|gvcf,hc,elprep,vardict,vcf| report_out
+    end
+
+    %% Inter-section edges
+    bedtools_split -->|hc| dragstr
+    bedtools_split -->|elprep| elprep_filter
+    bedtools_split -->|vardict| vardictjava
+
+    gvcf_stats -->|hc,elprep| genomicsdb
+    gvcf_stats -->|hc,elprep| family_beds
+    dbsnp_vardict -->|vardict| _vd1
+
+    concat_joint -->|hc,elprep,gvcf| vcf_stats
+    _vd2 -->|vardict| vcf_stats
+
+    ped_header -->|hc,elprep,gvcf,vardict,vcf| scatter_vep
+
+    vcfanno -->|gvcf,hc,elprep,vardict,vcf| vcf2db
+    vcfanno -->|hc,elprep,vardict| vcfeval
+    vcfanno -->|gvcf,hc,elprep,vardict,vcf| updio
+    vcfanno -->|gvcf,hc,elprep,vardict,vcf| automap
+    vcfanno -->|gvcf,hc,elprep,vardict,vcf| multiqc

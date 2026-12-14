@@ -4,14 +4,14 @@ nextflow_pipeline {
     script "main.nf"
 
     tag "pipeline"
-    tag "pipeline_gvcfs"
+    tag "pipeline_vcfs"
 
     test("pipeline_postprocessing - vcfs") {
 
         when {
             params {
                 outdir = "${outputDir}"
-                input = "${baseDir}/tests/inputs/samplesheet_vcf.csv"
+                input = "${projectDir}/tests/inputs/samplesheet_vcf.csv"
                 gemini    = true
                 add_ped   = true
                 normalize = true
@@ -44,7 +44,7 @@ nextflow_pipeline {
         when {
             params {
                 outdir = "${outputDir}"
-                input = "${baseDir}/tests/inputs/samplesheet_vcf.csv"
+                input = "${projectDir}/tests/inputs/samplesheet_vcf.csv"
                 updio_regions = "https://github.com/nf-cmgg/test-datasets/raw/smallvariants/data/genomics/homo_sapiens/illumina/regions/roi.bed"
                 ped = "https://github.com/nf-cmgg/test-datasets/raw/refs/heads/smallvariants/data/genomics/homo_sapiens/genome/test.ped"
             }

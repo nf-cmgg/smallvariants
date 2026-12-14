@@ -38,7 +38,7 @@ workflow VCF_ANNOTATION {
     VCF_ANNOTATE_ENSEMBLVEP(
         ch_vep_input,
         ch_fasta,
-        genome == "hg38" ? "GRCh38" : genome,
+        genome == "hg38" ? "GRCh38" : genome == "hg19" ? "GRCh37" : genome,
         species,
         vep_cache_version,
         ch_vep_cache,
@@ -57,7 +57,6 @@ workflow VCF_ANNOTATION {
             .map { meta, vcf, tbi ->
                 [ meta, vcf, tbi, [] ]
             }
-            .dump(tag:'vcfanno_input', pretty:true)
 
         VCFANNO(
             ch_vcfanno_input,

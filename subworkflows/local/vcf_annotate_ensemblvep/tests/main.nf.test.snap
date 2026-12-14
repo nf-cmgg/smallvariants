@@ -4,11 +4,8 @@
             [
                 [
                     {
-                        "groupSize": 1,
-                        "groupTarget": {
-                            "id": "custom_test",
-                            "single_end": false
-                        }
+                        "id": "custom_test",
+                        "single_end": false
                     },
                     "custom_test.sorted.vcf.gz,variantsMD5:38fc31c1429fffc7727ce5db161fdb66",
                     "custom_test.sorted.vcf.gz.tbi"
@@ -51,11 +48,8 @@
             [
                 [
                     {
-                        "groupSize": 2,
-                        "groupTarget": {
-                            "id": "custom_test",
-                            "single_end": false
-                        }
+                        "id": "custom_test",
+                        "single_end": false
                     },
                     "custom_test.sorted.vcf.gz,variantsMD5:38fc31c1429fffc7727ce5db161fdb66",
                     "custom_test.sorted.vcf.gz.tbi"
