@@ -1,46 +1,18 @@
 cff-version: 1.2.0
-message: "If you use nf-cmgg/smallvariants in your work, please cite this repository and the nf-core publication."
-title: "nf-cmgg/smallvariants"
-abstract: "A Nextflow pipeline for calling and annotating small variants from short DNA reads for WES and WGS data."
 type: software
-license: MIT
-repository-code: "https://github.com/nf-cmgg/smallvariants"
-url: "https://nf-cmgg.github.io/smallvariants"
+message: "If you use nf-cmgg/smallvariants in your work, please cite it using the metadata from this file."
+title: "nf-cmgg/smallvariants"
+abstract: "A nextflow pipeline for calling and annotating small variants from short DNA reads for WES and WGS data."
 authors:
   - family-names: Vannieuwkerke
     given-names: Nicolas
-    affiliation: Center For Medical Genetics Ghent
+    affiliation: "Center For Medical Genetics Ghent"
     orcid: "https://orcid.org/0009-0003-5619-1555"
   - family-names: De Smet
     given-names: Matthias
-    affiliation: Center For Medical Genetics Ghent
-references:
-  - type: article
-    title: "The nf-core framework for community-curated bioinformatics pipelines."
-    authors:
-      - family-names: Ewels
-        given-names: Philip
-      - family-names: Peltzer
-        given-names: Alexander
-      - family-names: Fillinger
-        given-names: Sven
-      - family-names: Patel
-        given-names: Harshil
-      - family-names: Alneberg
-        given-names: Johannes
-      - family-names: Wilm
-        given-names: Andreas
-      - family-names: Garcia
-        given-names: Maxime Ulysse
-      - family-names: Di Tommaso
-        given-names: Paolo
-      - family-names: Nahnsen
-        given-names: Sven
-    doi: 10.1038/s41587-020-0439-x
-    journal: Nature Biotechnology
-    start: 276
-    end: 278
-    issue: 3
-    volume: 38
-    year: 2020
-    url: "https://doi.org/10.1038/s41587-020-0439-x"
+    affiliation: "Center For Medical Genetics Ghent"
+    orcid: "https://orcid.org/0000-0003-2555-3114"
+doi: 10.5281/zenodo.23914053
+repository-code: "https://github.com/nf-cmgg/smallvariants"
+url: "https://nf-cmgg.github.io/smallvariants/latest/"
+license: MIT
