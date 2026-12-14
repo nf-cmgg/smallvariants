@@ -43,9 +43,9 @@
                 "automap": [
                     [
                         {
-                            "id": "test",
+                            "caller": "haplotypecaller",
                             "family_samples": "NA24143,NA24149,NA24385",
-                            "caller": "haplotypecaller"
+                            "id": "test"
                         },
                         [
                             [
@@ -78,10 +78,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-02-19T12:49:34.765253365",
+        "timestamp": "2026-12-13T10:27:22.745006",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.8"
         }
     }
 }
