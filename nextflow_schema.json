@@ -155,14 +155,14 @@
                     "type": "integer",
                     "default": 40,
                     "description": "The amount of scattering that should happen per sample.",
-                    "help_text": "Increase this number to increase the pipeline run speed, but at the tradeoff of using more IO and disk space. This can differ from the actual scatter count in some cases (especially with smaller files).\nThis has an effect on HaplotypeCaller, GenomicsDBImport and GenotypeGVCFs.",
+                    "help_text": "Increase this number to increase the pipeline run speed, but at the tradeoff of using more IO and disk space. This can differ from the actual scatter count in some cases (especially with smaller files).\nThis controls per-sample calling shards as well as the single-interval GenomicsDBImport and GenotypeGVCFs shards per family.",
                     "minimum": 1
                 },
                 "merge_distance": {
                     "type": "integer",
                     "default": 100000,
                     "description": "The merge distance for family BED files",
-                    "help_text": "Increase this parameter if GenomicsDBImport is running slow. This defines the maximum distance between intervals that should be merged. The less intervals GenomicsDBImport actually gets, the faster it will run.",
+                    "help_text": "Maximum distance between called intervals merged into the family BED file prior to sharding for GenomicsDBImport and GenotypeGVCFs.",
                     "minimum": 1
                 },
                 "dragstr": {

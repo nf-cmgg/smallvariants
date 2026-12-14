@@ -21,14 +21,25 @@ process MERGE_BEDS {
     def prefix = task.ext.prefix ?: "${meta.id}"
     def sort_mem = task.memory ? "${Math.max(128, (task.memory.mega * 0.5).intValue())}M" : "2G"
     """
-    # Stream all BED files (plain or gzipped) without inflating on disk
-    (
-        for FILE in ${bed}; do
-            gzip -cdf "\$FILE"
-        done
-    ) \\
-    | awk '!/^(#|track|browser|[[:space:]]*\$)/ {print \$1"\\t"\$2"\\t"\$3 }' \\
-    | LC_ALL=C sort -k1,1 -k2,2n -S ${sort_mem} --parallel=${task.cpus} \\
+    find -L . -mindepth 2 -maxdepth 2 -type f | while IFS= read -r FILE; do
+        gzip -cdf "\$FILE"
+    done \\
+    | awk -v fai="${fai}" '
+        BEGIN {
+            OFS = "\\t"
+            while ((getline line < fai) > 0) {
+                split(line, f, "\\t")
+                if (f[1] != "") rank[f[1]] = ++n
+            }
+            close(fai)
+        }
+        !/^(#|track|browser|[[:space:]]*\$)/ {
+            r = (\$1 in rank) ? rank[\$1] : n + 1
+            print r, \$1, \$2, \$3
+        }
+    ' \\
+    | LC_ALL=C sort -k1,1n -k2,2 -k3,3n -T . -S ${sort_mem} --parallel=${task.cpus} \\
+    | cut -f2-4 \\
     | bedtools merge ${args} \\
     > ${prefix}.bed
     """

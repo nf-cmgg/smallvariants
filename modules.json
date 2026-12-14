@@ -117,11 +117,6 @@
                         "git_sha": "b73338eca19d798eb0ef6ed112ef4d27a30d2871",
                         "installed_by": ["modules"]
                     },
-                    "gawk": {
-                        "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
-                        "installed_by": ["modules"]
-                    },
                     "mosdepth": {
                         "branch": "master",
                         "git_sha": "999b9db1d6b8bdc591e1168e183f4cc87d6606f9",

@@ -3,13 +3,12 @@
 //
 
 include { MERGE_BEDS             } from '../../../modules/local/merge_beds'
+include { SPLIT_BED_INTERVALS    } from '../../../modules/local/split_bed_intervals'
 
-include { GAWK                   } from '../../../modules/nf-core/gawk/main'
 include { GATK4_GENOMICSDBIMPORT } from '../../../modules/nf-core/gatk4/genomicsdbimport/main'
 include { GATK4_GENOTYPEGVCFS    } from '../../../modules/nf-core/gatk4/genotypegvcfs/main'
 include { BCFTOOLS_QUERY         } from '../../../modules/nf-core/bcftools/query/main'
 
-include { INPUT_SPLIT_BEDTOOLS   } from '../input_split_bedtools/main'
 include { VCF_CONCAT_BCFTOOLS    } from '../vcf_concat_bcftools/main'
 
 workflow GVCF_JOINT_GENOTYPE_GATK4 {
@@ -25,86 +24,110 @@ workflow GVCF_JOINT_GENOTYPE_GATK4 {
 
     main:
 
-    def ch_vcfs     = channel.empty()
+    def ch_vcfs = channel.empty()
 
     //
-    // Get a BED file containing all contigs
+    // Discover called intervals per family and split into single-interval shards
     //
 
-    GAWK(
-        ch_fai,
+    BCFTOOLS_QUERY(
+        ch_gvcfs,
         [],
-        false
+        [],
+        []
+    )
+
+    def ch_merge_beds_input = BCFTOOLS_QUERY.out.output
+        .map { meta, bed ->
+            def new_meta = meta.subMap(["family", "family_samples", "caller"]) + [id: meta.family]
+            [ groupKey(new_meta, meta.family_samples.tokenize(",").size()), bed ]
+        }
+        .groupTuple()
+        .map { meta, beds -> [ meta.getGroupTarget(), beds ] }
+
+    MERGE_BEDS(
+        ch_merge_beds_input,
+        ch_fai
+    )
+    def ch_beds = MERGE_BEDS.out.bed
+
+    SPLIT_BED_INTERVALS(
+        ch_beds.map { meta, bed -> [ meta, bed, scatter_count ] },
+        ch_fai
     )
 
     //
-    // Create GenomicDBs for each family for each BED file
+    // Group GVCFs per family and build a GATK --sample-name-map per family
     //
 
-    def ch_genomicsdbimport_input = ch_gvcfs
+    def ch_family_gvcfs = ch_gvcfs
         .map { meta, gvcf, tbi ->
-            // Create the family meta
-            def new_meta = meta.subMap(["family", "family_samples", "caller"]) + [id:meta.family]
-            [ groupKey(new_meta, meta.family_samples.tokenize(",").size()), gvcf, tbi ]
+            def new_meta = meta.subMap(["family", "family_samples", "caller"]) + [id: meta.family]
+            [ groupKey(new_meta, meta.family_samples.tokenize(",").size()), meta.sample, gvcf, tbi ]
         }
         .groupTuple()
-        .combine(GAWK.out.output.map { _meta, bed -> bed })
-        .map { meta, gvcfs, tbis, bed ->
-            [ meta.getGroupTarget(), gvcfs, tbis, bed, [], [] ]
+        .map { meta, samples, gvcfs, tbis ->
+            def family_meta = meta.getGroupTarget()
+            def key = "${family_meta.family}.${family_meta.caller}" as String
+            [ key, family_meta, samples, gvcfs, tbis ]
+        }
+
+    def ch_sample_maps = ch_family_gvcfs
+        .map { key, _meta, samples, gvcfs, _tbis ->
+            def lines = [samples, gvcfs].transpose()
+                .collect { sample, gvcf -> "${sample}\t${gvcf.name}" }
+                .join("\n")
+            [ "${key}.sample_map.tsv", lines ]
+        }
+        .collectFile(newLine: true)
+        .map { sample_map ->
+            def key = sample_map.name.replaceFirst(/\.sample_map\.tsv$/, '')
+            [ key, sample_map ]
+        }
+
+    //
+    // Create one GenomicsDB workspace per single-interval shard
+    //
+
+    def ch_sharded_inputs = ch_family_gvcfs
+        .join(ch_sample_maps, failOnDuplicate: true, failOnMismatch: true)
+        .map { _key, family_meta, _samples, gvcfs, tbis, sample_map ->
+            [ family_meta, [sample_map] + gvcfs, tbis ]
+        }
+        .join(SPLIT_BED_INTERVALS.out.beds, failOnDuplicate: true, failOnMismatch: true)
+        .map { meta, gvcfs_with_map, tbis, beds ->
+            def bed_list = beds instanceof List ? beds : [beds]
+            def new_meta = meta + [split_count: bed_list.size()]
+            [ new_meta, gvcfs_with_map, tbis, bed_list ]
+        }
+        .transpose(by: 3)
+        .multiMap { meta, gvcfs_with_map, tbis, bed ->
+            def shard_meta = meta + [
+                id: bed.baseName,
+                multi_contig: bed.name.endsWith('.multi.bed')
+            ]
+            genomicsdb: [ shard_meta, gvcfs_with_map, tbis, bed, [], [] ]
+            bed:        [ shard_meta, bed ]
         }
 
     GATK4_GENOMICSDBIMPORT(
-        ch_genomicsdbimport_input,
+        ch_sharded_inputs.genomicsdb,
         false,
         false,
-        false
+        true
     )
 
-    def ch_beds = channel.empty()
-    if(!only_merge) {
-
-        BCFTOOLS_QUERY(
-            ch_gvcfs,
-            [],
-            [],
-            []
-        )
-
-        def ch_merge_beds_input = BCFTOOLS_QUERY.out.output
-            .map { meta, bed ->
-                // Create the family meta
-                def new_meta = meta.subMap(["family", "family_samples", "caller"]) + [id:meta.family]
-                [ groupKey(new_meta, meta.family_samples.tokenize(",").size()), bed ]
-            }
-            .groupTuple()
-            .map { meta, beds -> [ meta.getGroupTarget(), beds ] }
-
-        MERGE_BEDS(
-            ch_merge_beds_input,
-            ch_fai
-        )
-        ch_beds = MERGE_BEDS.out.bed
+    if (!only_merge) {
 
         //
-        // Split BED file into multiple BEDs specified by --scatter_count
+        // Genotype each sharded GenomicsDB 1:1 with its interval BED
         //
 
-        INPUT_SPLIT_BEDTOOLS(
-            ch_beds.map { meta, bed ->
-                // Multiply the scatter count by the family size to better scatter big families
-                [meta, bed, (scatter_count * meta.family_samples.tokenize(",").size())]
-            },
-            GATK4_GENOMICSDBIMPORT.out.genomicsdb.map { meta, genomicsdb -> [ meta, genomicsdb, [] ]}
-        )
-
-        def ch_genotypegvcfs_input = INPUT_SPLIT_BEDTOOLS.out.split
-            .map { meta, genomicsdb, _extra, bed ->
+        def ch_genotypegvcfs_input = GATK4_GENOMICSDBIMPORT.out.genomicsdb
+            .join(ch_sharded_inputs.bed, failOnDuplicate: true, failOnMismatch: true)
+            .map { meta, genomicsdb, bed ->
                 [ meta, genomicsdb, [], bed, [] ]
             }
-
-        //
-        // Genotype the genomicsDBs
-        //
 
         GATK4_GENOTYPEGVCFS(
             ch_genotypegvcfs_input,
@@ -117,6 +140,10 @@ workflow GVCF_JOINT_GENOTYPE_GATK4 {
 
         def ch_gather_inputs = GATK4_GENOTYPEGVCFS.out.vcf
             .join(GATK4_GENOTYPEGVCFS.out.tbi, failOnDuplicate: true, failOnMismatch: true)
+            .map { meta, vcf, tbi ->
+                def clean_meta = meta - meta.subMap(["multi_contig"])
+                [ clean_meta, vcf, tbi ]
+            }
 
         //
         // Combine the genotyped VCFs from each family back together
@@ -126,11 +153,16 @@ workflow GVCF_JOINT_GENOTYPE_GATK4 {
             ch_gather_inputs
         )
         ch_vcfs = VCF_CONCAT_BCFTOOLS.out.vcfs
-
     }
 
+    def ch_genomicsdb = GATK4_GENOMICSDBIMPORT.out.genomicsdb
+        .map { meta, genomicsdb ->
+            def clean_meta = meta - meta.subMap(["multi_contig", "split_count"])
+            [ clean_meta, genomicsdb ]
+        }
+
     emit:
-    vcfs = ch_vcfs                                      // [ val(meta), path(vcf), path(tbi) ]
-    genomicsdb = GATK4_GENOMICSDBIMPORT.out.genomicsdb  // [ val(meta), path(genomicsdb) ]
-    beds = ch_beds                                      // [ val(meta), path(bed) ]
+    vcfs       = ch_vcfs       // [ val(meta), path(vcf), path(tbi) ]
+    genomicsdb = ch_genomicsdb // [ val(meta), path(genomicsdb) ]
+    beds       = ch_beds       // [ val(meta), path(bed) ]
 }

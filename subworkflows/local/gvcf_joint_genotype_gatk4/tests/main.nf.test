@@ -8,7 +8,7 @@ nextflow_workflow {
     tag "subworkflows_local"
     tag "gvcf_joint_genotype_gatk4"
     tag "vcf_concat_bcftools"
-    tag "input_split_bedtools"
+    tag "split_bed_intervals"
 
     test("gvcf_joint_genotype_gatk4 - single_sample") {
 
@@ -130,6 +130,8 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
+                { assert workflow.out.genomicsdb.size() == 2 },
+                { assert workflow.out.beds.size() == 1 },
                 { assert snapshot(
                     workflow.out.vcfs
                 ).match() }
