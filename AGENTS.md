@@ -8,13 +8,14 @@ Follow [nf-core pipeline AGENTS.md](https://github.com/nf-core/agents/blob/main/
 
 ## This repository
 
-- Use `pixi install` then `pixi shell` for development. `pixi.toml` provides nextflow, nf-core, nf-test, and prek.
+- Use `pixi install` then `pixi shell` for development. `pixi.toml` provides nextflow, nf-core, nf-test, prek, and nf-metro.
 - Institutional configs default to [nf-core/configs](https://github.com/nf-core/configs) via `params.custom_config_base`. If that URL contains `nf-cmgg`, `pipeline/smallvariants.config` is also loaded.
 - Main analysis lives in `workflows/smallvariants.nf`. Pipeline-only code belongs in `modules/local/` and `subworkflows/local/`.
 - Requires Nextflow `>=26.04.0` with typed `params {}` declarations and workflow `publish:` / `output {}` blocks in `main.nf` (not `publishDir` in `conf/modules.config`).
 - Uses the `nf-schema` and `nf-ped` plugins (`nextflow.config`), with samplesheet and pedigree initialisation in `subworkflows/local/utils_cmgg_smallvariants_pipeline/`.
 - Pipeline `nf-test` suites live under `tests/pipeline/` and use the `nf_test` profile by default (`nf-test.config`); run with `nf-test test --profile +docker` (or `+singularity`).
 - Use `nf-core modules install` to add new modules. Remember to also amend citations across the repository (`CITATIONS.md` symlinks to `docs/CITATIONS.md`).
+- Use `pixi run render-metro` to render the custom workflow diagram from `assets/metro_map.mmd` (see `docs/dev/metro_map.md`).
 - Do not invent files that nf-core tools should generate.
 
 ## After writing

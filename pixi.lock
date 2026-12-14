@@ -234,6 +234,12 @@ environments:
                 - conda: https://conda.anaconda.org/conda-forge/noarch/deprecated-3.0.1-pyhc364b38_0.conda
                 - conda: https://conda.anaconda.org/conda-forge/noarch/eido-0.2.6-pyhd8ed1ab_0.conda
                 - conda: https://conda.anaconda.org/conda-forge/noarch/filetype-1.2.0-pyhd8ed1ab_0.tar.bz2
+                - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2
+                - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2
+                - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2
+                - conda: https://conda.anaconda.org/conda-forge/noarch/font-ttf-ubuntu-0.83-h77eed37_4.conda
+                - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-ecosystem-1-0.tar.bz2
+                - conda: https://conda.anaconda.org/conda-forge/noarch/fonts-conda-forge-1-hc364b38_1.conda
                 - conda: https://conda.anaconda.org/conda-forge/noarch/future-1.0.0-pyhd8ed1ab_2.conda
                 - conda: https://conda.anaconda.org/conda-forge/noarch/gitdb-4.0.12-pyhd8ed1ab_0.conda
                 - conda: https://conda.anaconda.org/conda-forge/noarch/gitpython-3.2.1-pyh5ded981_0.conda
@@ -1070,7 +1076,7 @@ packages:
           - libgfortran 16.2.0
       license: GPL-3.0-only WITH GCC-exception-3.1
       license_family: GPL
-      run_exports: {}
+    run_exports: {}
       size: 2528358
       timestamp: 1797026979510
     - conda: https://conda.anaconda.org/conda-forge/linux-64/libglib-2.90.2-hb382ddc_0.conda
@@ -1086,7 +1092,7 @@ packages:
       constrains:
           - glib >2.66
       license: LGPL-2.1-or-later
-      run_exports:
+    run_exports:
           weak:
               - libglib >=2.90.2,<3.0a0
       size: 4843514
@@ -3379,6 +3385,9 @@ packages:
       sha256: d65a925b2a1c9356d37ee9417ff6e03bf31b91dfb0c3dc519ca5948488b17305
       md5: 1652250d9ee91ee93a0e6377e8a2178c
       depends:
+          - python
+          - brotli
+          - munkres
           - __osx >=11.0
       constrains:
           - expat 2.11.0.*

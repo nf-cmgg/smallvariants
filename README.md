@@ -20,6 +20,10 @@ The pipeline is built using [Nextflow](https://www.nextflow.io), a workflow tool
 
 Please have a look at the [documentation](https://nf-cmgg.github.io/smallvariants/latest/) on how to run the pipeline.
 
+## Pipeline summary
+
+<img src="docs/images/smallvariants_metro_map_animated.svg" alt="nf-cmgg/smallvariants metro map" width="100%">
+
 ## Development environment
 
 A [pixi](https://pixi.prefix.dev/latest/) development environment is available for this pipeline. Run the following command to install the environment:
