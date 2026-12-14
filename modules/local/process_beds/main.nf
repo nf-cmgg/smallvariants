@@ -12,7 +12,7 @@ process PROCESS_BEDS {
     tuple val(meta), path(bed), path(roi)
 
     output:
-    tuple val(meta), path("${prefix}.bed"), emit: bed
+    tuple val(meta), path("*.bed"), emit: bed
     tuple val("${task.process}"), val('bedtools'), eval("bedtools --version | sed -e 's/bedtools v//g'"), emit: versions_bedtools, topic: versions
     tuple val("${task.process}"), val('grep'), eval("grep --version |& sed -n 's/grep (GNU grep) *//p'"), emit: versions_grep, topic: versions
     tuple val("${task.process}"), val('cat'), eval("cat --version |& sed -n 's/cat (GNU coreutils) *//p'"), emit: versions_cat, topic: versions
@@ -24,7 +24,7 @@ process PROCESS_BEDS {
     def args = task.ext.args ?: ''
     def args2 = task.ext.args2 ?: ''
     def args3 = task.ext.args3 ?: ''
-    prefix = task.ext.prefix ?: "${meta.id}"
+    def prefix = task.ext.prefix ?: "${meta.id}"
 
     if ("${prefix}.bed" == "${bed}" || "${prefix}.bed" == "${roi}") {
         error("Input and output names are the same, set prefix in module configuration to disambiguate!")
@@ -44,7 +44,7 @@ process PROCESS_BEDS {
     """
 
     stub:
-    prefix = task.ext.prefix ?: "${meta.id}"
+    def prefix = task.ext.prefix ?: "${meta.id}"
 
     """
     touch ${prefix}.bed

@@ -39,9 +39,6 @@ params {
     // Path to a pedigree file for all samples in the run. All relational data will be fetched from this file.
     ped: Path?
 
-    // Reference genome build. Used to fetch the right reference files.
-    genome: String = 'GRCh38'
-
     // Path to FASTA genome file.
     fasta: Path = getGenomeAttribute('fasta', params.genomes, params.genome)
 
@@ -173,24 +170,6 @@ params {
 
     // Don't output the merged CRAM files.
     skip_merged_cram_output: Boolean = false
-
-    // Git commit id for Institutional configs.
-    custom_config_version: String = 'master'
-
-    // Base directory for Institutional configs.
-    custom_config_base: String? = "https://raw.githubusercontent.com/nf-core/configs/${params.custom_config_version}"
-
-    // Institutional config name.
-    config_profile_name: String?
-
-    // Institutional config description.
-    config_profile_description: String?
-
-    // Institutional config contact information.
-    config_profile_contact: String?
-
-    // Institutional config URL link.
-    config_profile_url: String?
 
     // Display version and exit.
     version: Boolean = false

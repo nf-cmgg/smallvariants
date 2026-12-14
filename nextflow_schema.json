@@ -41,7 +41,7 @@
                     "exists": true,
                     "pattern": "^\\S+\\.ped$",
                     "description": "Path to a pedigree file for all samples in the run. All relational data will be fetched from this file.",
-                    "help_text": "A PED file given in the samplesheet will be used above this PED file."
+                    "help": "A PED file given in the samplesheet will be used above this PED file."
                 }
             }
         },
@@ -79,7 +79,7 @@
                     "type": "string",
                     "pattern": "^\\S+\\.dict$",
                     "description": "Path to the sequence dictionary generated from the FASTA reference. This is only used when `haplotypecaller` is one of the specified callers.",
-                    "help_text": "The pipeline will autogenerate this file when missing.",
+                    "help": "The pipeline will autogenerate this file when missing.",
                     "fa_icon": "far fa-file-code",
                     "format": "file-path",
                     "mimetype": "text/plain"
@@ -87,14 +87,14 @@
                 "strtablefile": {
                     "type": "string",
                     "description": "Path to the STR table file generated from the FASTA reference. This is only used when `--dragstr` has been given.",
-                    "help_text": "The pipeline will autogenerate this file when missing.",
+                    "help": "The pipeline will autogenerate this file when missing.",
                     "fa_icon": "fas fa-folder",
                     "format": "path"
                 },
                 "sdf": {
                     "type": "string",
                     "description": "Path to the SDF folder generated from the reference FASTA file. This is only required when using `--validate`.",
-                    "help_text": "The pipeline will autogenerate this file when missing.",
+                    "help": "The pipeline will autogenerate this file when missing.",
                     "format": "path",
                     "fa_icon": "fas fa-folder"
                 },
@@ -173,7 +173,7 @@
                 "validate": {
                     "type": "boolean",
                     "description": "Validate the found variants",
-                    "help_text": "A sample should have at least a `truth_vcf` supplied along with it in the samplesheet for it be validated."
+                    "help": "A sample should have at least a `truth_vcf` supplied along with it in the samplesheet for it be validated."
                 },
                 "filter": {
                     "type": "boolean",
