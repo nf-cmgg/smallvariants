@@ -8,7 +8,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io), a workflow tool
 
 ## Pipeline summary
 
-![metro graph](images/smallvariants_metro.png)
+![metro graph](images/smallvariants_metro_map.png)
 
 <!-- prettier-ignore -->
 !!!note
